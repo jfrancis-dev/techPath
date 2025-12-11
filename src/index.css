@@ -1,0 +1,168 @@
+@import "tailwindcss";
+
+/* ----------------------------------------
+   Base Styles
+---------------------------------------- */
+@layer base {
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f8fafc;
+    color: #0f172a;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* ----------------------------------------
+   Utilities
+---------------------------------------- */
+@layer utilities {
+  /* Technical Dot Grid Background */
+  .bg-grid-pattern {
+    background-image: radial-gradient(#cbd5e1 1.5px, transparent 1.5px);
+    background-size: 24px 24px;
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #f1f5f9;
+    border-left: 1px solid #e2e8f0;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #94a3b8;
+    border: 2px solid #f1f5f9;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #64748b;
+  }
+}
+
+/* ----------------------------------------
+   Components
+---------------------------------------- */
+@layer components {
+  /* Tech Card */
+  .tech-card {
+    @apply bg-white border border-slate-200 relative transition-all duration-200;
+  }
+
+  .tech-card:hover {
+    border-color: #94a3b8;
+    transform: translateY(-2px);
+    box-shadow: 4px 4px 0px 0px rgba(15, 23, 42, 0.05);
+  }
+
+  /* HUD Corner Markers */
+  .tech-card::before,
+  .tech-card::after {
+    content: '';
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    transition: all 0.2s ease;
+    pointer-events: none;
+    z-index: 10;
+  }
+
+  .tech-card::before {
+    top: -1px;
+    left: -1px;
+    border-top: 3px solid #0f172a;
+    border-left: 3px solid #0f172a;
+  }
+
+  .tech-card::after {
+    bottom: -1px;
+    right: -1px;
+    border-bottom: 3px solid #0f172a;
+    border-right: 3px solid #0f172a;
+  }
+
+  .tech-card:hover::before,
+  .tech-card:hover::after {
+    width: 100%;
+    height: 100%;
+    opacity: 100;
+  }
+
+  /* Tech Buttons */
+  .btn-tech-primary {
+    @apply bg-[#0f172a] text-white border border-[#0f172a] font-mono font-bold transition-all duration-200;
+    border-radius: 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-tech-primary:hover {
+    background-color: #f97316;
+    border-color: #f97316;
+  }
+
+  .btn-tech-outline {
+    @apply bg-transparent text-[#0f172a] border border-[#cbd5e1] font-mono font-semibold transition-all duration-200;
+    border-radius: 0;
+  }
+
+  .btn-tech-outline:hover {
+    background-color: #ffffff;
+    border-color: #0f172a;
+    box-shadow: 4px 4px 0px 0px #0f172a;
+  }
+}
+
+/* ----------------------------------------
+   TechPath Design Tokens as CSS Utilities
+---------------------------------------- */
+@layer utilities {
+  /* Colors */
+  .text-tech-primary { color: #0f172a; }
+  .text-tech-secondary { color: #334155; }
+  .text-tech-accent { color: #f97316; }
+  .text-tech-blue { color: #0ea5e9; }
+
+  .bg-tech-bg { background-color: #f8fafc; }
+  .bg-tech-surface { background-color: #ffffff; }
+  .bg-tech-primary { background-color: #0f172a; }
+  .bg-tech-secondary { background-color: #334155; }
+  .bg-tech-accent { background-color: #f97316; }
+  .bg-tech-blue { background-color: #0ea5e9; }
+
+  .border-tech { border-color: #cbd5e1; }
+
+  /* Fonts */
+  .font-sans-tech { font-family: 'Inter', sans-serif; }
+  .font-mono-tech { font-family: 'JetBrains Mono', monospace; }
+
+  /* Animations */
+  .animate-pulse-slow {
+    animation: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  .animate-fade-in-up {
+    animation: fadeInUp 0.6s ease-out forwards;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.4s ease-out forwards;
+  }
+}
+
+/* ----------------------------------------
+   Keyframes
+---------------------------------------- */
+@layer utilities {
+  @keyframes fadeInUp {
+    0% { opacity: 0; transform: translateY(10px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+  }
+}
+
+
