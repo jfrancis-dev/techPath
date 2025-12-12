@@ -46,7 +46,7 @@
 @layer components {
   /* Tech Card */
   .tech-card {
-    @apply bg-white border border-slate-200 relative transition-all duration-200;
+    @apply bg-white border border-slate-200 relative ;
   }
 
   .tech-card:hover {

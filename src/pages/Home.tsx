@@ -2,7 +2,7 @@
 import { Link } from 'react-router-dom';
 import MarketPulse from '../components/MarketPulse';
 import hero from '../assets/hero.png';
-
+import { motion } from 'framer-motion';
 
 const features = [
   {
@@ -28,6 +28,23 @@ const features = [
   },
 ];
 
+
+const container = {
+    hidden: { opacity: 0 },
+    show: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.2,
+        delayChildren: 0.4
+      }
+    }
+  };
+
+  const item = {
+    hidden: { opacity: 0, y: 20 },
+    show: { opacity: 1, y: 0, transition: { type: "spring", stiffness: 50 } as const }
+  };
+
 function Home() {
   return (
     <div className="overflow-hidden bg-tech-bg">
@@ -41,7 +58,12 @@ function Home() {
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full pt-12 pb-24">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
-            <div className="text-left animate-fade-in-up">
+                  <motion.div 
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.6, ease: "easeOut" }}
+              className="text-left"
+            >
               <h1 className="text-6xl sm:text-7xl md:text-8xl font-black text-slate-900 tracking-tighter leading-[0.9] mb-8 font-sans">
                 FIND<br />
                 YOUR PATH<br />
@@ -88,7 +110,7 @@ function Home() {
                 <span>// 100% Data Driven</span>
                 <span>// PH Market Tuned</span>
               </div>
-            </div>
+                </motion.div>
           </div>
         </div>
       </div>
@@ -99,7 +121,13 @@ function Home() {
       {/* Value Prop / Features Section */}
       <div className="py-24 bg-white relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row justify-between items-end mb-16 border-b border-slate-100 pb-8">
+                <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 2, ease: "easeOut" }}
+            className="flex flex-col md:flex-row justify-between items-end mb-16 border-b border-slate-100 pb-8"
+          >
             <div className="max-w-2xl">
               <h2 className="text-tech-accent font-mono font-bold tracking-widest uppercase text-xs mb-4">
                 // System Features
@@ -111,14 +139,17 @@ function Home() {
             <p className="text-slate-500 text-sm font-mono mt-4 md:mt-0 max-w-xs text-right hidden md:block">
               Documentation for the 9 core IT career paths in the PH ecosystem.
             </p>
-          </div>
+           </motion.div>
 
-          <div className="grid md:grid-cols-3 gap-8">
+                   <motion.div 
+            variants={container}
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true }}
+            className="grid md:grid-cols-3 gap-8"
+          >
             {features.map((feature, i) => (
-           <div
-  key={i}
-className="tech-card p-8 group animate-fade-in-up"
->
+   <motion.div key={i} variants={item} className="tech-card p-8 group">
 
                 <div className="flex justify-between items-start mb-6">
                   {/* ID Number */}
@@ -146,9 +177,9 @@ className="tech-card p-8 group animate-fade-in-up"
                 <div className="mt-8 w-full h-1 bg-slate-100 overflow-hidden">
                   <div className="h-full bg-tech-accent w-0 group-hover:w-full transition-all duration-500 ease-out"></div>
                 </div>
-              </div>
+                 </motion.div>
             ))}
-          </div>
+          </motion.div>
         </div>
       </div>
     </div>

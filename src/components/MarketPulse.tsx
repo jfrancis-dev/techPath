@@ -1,6 +1,8 @@
 import React, { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { CAREER_TRENDS, INSIGHTS } from '../data/marketTrends';
+import { motion } from 'framer-motion';
+
 
 const MarketPulse: React.FC = () => {
   const [selectedCareerId, setSelectedCareerId] = useState<string>(CAREER_TRENDS[0].id);
@@ -29,11 +31,32 @@ const MarketPulse: React.FC = () => {
     })
     .join(' ');
 
+  const container = {
+    hidden: { opacity: 0 },
+    show: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.1
+      }
+    }
+  };
+
+  const item = {
+    hidden: { opacity: 0, y: 20 },
+    show: { opacity: 1, y: 0 }
+  };
+
   return (
     <section className="py-24 bg-grid-pattern relative border-t border-slate-200">
       {/* Section Header */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12">
-        <div className="max-w-3xl">
+              <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="max-w-3xl"
+        >
           <div className="inline-block mb-4 text-xs font-mono font-bold tracking-widest text-tech-accent uppercase">
             // Live Market Intelligence
           </div>
@@ -43,13 +66,19 @@ const MarketPulse: React.FC = () => {
           <p className="text-slate-600 text-lg border-l-4 border-tech-accent pl-4 font-mono">
             Historical yearly job listings and projected 2026 growth.
           </p>
-        </div>
+           </motion.div>
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-3 gap-8 mb-24">
           {/* Left: Leaderboard */}
-          <div className="lg:col-span-1 tech-card p-0 h-[400px] lg:h-[500px] flex flex-col overflow-hidden">
+              <motion.div 
+            initial={{ opacity: 0, x: -20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="lg:col-span-1 tech-card p-0 h-[400px] lg:h-[500px] flex flex-col overflow-hidden"
+          >
             <div className="p-4 border-b border-slate-200 bg-slate-50">
               <h3 className="text-slate-900 font-bold font-mono uppercase text-xs tracking-wider flex justify-between items-center">
                 <span>Index.List</span>
@@ -85,10 +114,16 @@ const MarketPulse: React.FC = () => {
                 </button>
               ))}
             </div>
-          </div>
+           </motion.div>
 
           {/* Right: Graph */}
-          <div className="lg:col-span-2 tech-card p-4 md:p-8 flex flex-col relative overflow-hidden bg-white">
+              <motion.div 
+            initial={{ opacity: 0, x: 20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="lg:col-span-2 tech-card p-4 md:p-8 flex flex-col relative overflow-hidden bg-white"
+          >
             {/* Header */}
             <div className="relative z-10 mb-8 flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4 border-b border-slate-100 pb-6">
               <div>
@@ -140,7 +175,11 @@ const MarketPulse: React.FC = () => {
                   />
                 ))}
 
-                <path
+            <motion.path 
+                      initial={{ pathLength: 0 }}
+                      whileInView={{ pathLength: 1 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 1.5, ease: "easeInOut" }}
                   d={points}
                   fill="none"
                   stroke="#0f172a"
@@ -155,7 +194,11 @@ const MarketPulse: React.FC = () => {
                   return (
                     <g key={index} className="group/point">
                       <circle cx={x} cy={y} r="20" fill="transparent" className="cursor-pointer" />
-                      <circle
+                                <motion.circle 
+                                initial={{ scale: 0 }}
+                                whileInView={{ scale: 1 }}
+                                viewport={{ once: true }}
+                                transition={{ delay: 0.5 + index * 0.1 }}
                         cx={x}
                         cy={y}
                         r="4"
@@ -241,7 +284,7 @@ const MarketPulse: React.FC = () => {
                 <i className="fa-solid fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
               </Link>
             </div>
-          </div>
+            </motion.div>
         </div>
 
         {/* Market Insights Grid */}
@@ -252,10 +295,17 @@ const MarketPulse: React.FC = () => {
           </h3>
         </div>
 
-       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <motion.div 
+            variants={container}
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true }}
+            className="grid md:grid-cols-2 lg:grid-cols-3 gap-6"
+        >
   {INSIGHTS.map((insight, idx) => (
-   <a
+    <motion.a 
   key={idx}
+       variants={item}
   href={insight.url}
   target="_blank"
   rel="noopener noreferrer"
@@ -298,10 +348,10 @@ const MarketPulse: React.FC = () => {
       </span>
     </div>
   </div>
-</a>
+   </motion.a>
 
   ))}
-</div>
+   </motion.div>
 
       </div>
     </section>
