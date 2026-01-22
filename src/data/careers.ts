@@ -23,7 +23,8 @@ export const CAREERS: CareerDetail[] = [
     ],
     futurePaths: ["System Administrator", "IT Manager", "DevOps Engineer"],
     adjacentPaths: ["Technical Support (BPO)", "Junior Network Technician"],
-    relatedPathId: "junior-network-technician"
+    relatedPathId: "junior-network-technician",
+    image: "https://images.unsplash.com/photo-1588508065123-287b28e013da?auto=format&fit=crop&q=80&w=800"
   },
   {
     id: "technical-support-bpo",
@@ -46,7 +47,8 @@ export const CAREERS: CareerDetail[] = [
     ],
     futurePaths: ["Customer Success Manager", "Implementation Specialist", "QA Tester"],
     adjacentPaths: ["IT Support Specialist", "Junior QA Tester"],
-    relatedPathId: "it-support-specialist"
+    relatedPathId: "it-support-specialist",
+    image: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&q=80&w=800"
   },
   {
     id: "junior-web-developer",
@@ -69,7 +71,8 @@ export const CAREERS: CareerDetail[] = [
     ],
     futurePaths: ["Senior Frontend Developer", "Full Stack Developer", "UI/UX Engineer"],
     adjacentPaths: ["Software Engineer", "Junior Mobile Developer"],
-    relatedPathId: "software-engineer"
+    relatedPathId: "software-engineer",
+    image: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&q=80&w=800"
   },
   {
     id: "software-engineer",
@@ -92,7 +95,8 @@ export const CAREERS: CareerDetail[] = [
     ],
     futurePaths: ["Senior Software Engineer", "Software Architect", "Engineering Manager"],
     adjacentPaths: ["Junior Web Developer", "Junior Data Analyst"],
-    relatedPathId: "junior-web-developer"
+    relatedPathId: "junior-web-developer",
+    image: "https://images.unsplash.com/photo-1571171637578-41bc2dd41cd2?auto=format&fit=crop&q=80&w=800"
   },
   {
     id: "junior-qa-tester",
@@ -115,7 +119,8 @@ export const CAREERS: CareerDetail[] = [
     ],
     futurePaths: ["Automation Engineer", "QA Lead", "Product Owner"],
     adjacentPaths: ["Technical Support", "Junior Web Developer"],
-    relatedPathId: "technical-support-bpo"
+    relatedPathId: "technical-support-bpo",
+    image: "https://images.unsplash.com/photo-1605810230434-7631ac76ec81?auto=format&fit=crop&q=80&w=800"
   },
   {
     id: "junior-data-analyst",
@@ -138,7 +143,8 @@ export const CAREERS: CareerDetail[] = [
     ],
     futurePaths: ["Data Scientist", "Data Engineer", "Business Intelligence Manager"],
     adjacentPaths: ["Software Engineer", "Marketing Analyst"],
-    relatedPathId: "software-engineer"
+    relatedPathId: "software-engineer",
+    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=800"
   },
   {
     id: "junior-network-technician",
@@ -161,7 +167,8 @@ export const CAREERS: CareerDetail[] = [
     ],
     futurePaths: ["Network Engineer", "Cloud Engineer", "Cybersecurity Analyst"],
     adjacentPaths: ["IT Support Specialist", "Cybersecurity Analyst"],
-    relatedPathId: "cybersecurity-analyst"
+    relatedPathId: "cybersecurity-analyst",
+    image: "https://images.unsplash.com/photo-1551703599-6b3e8379aa8c?auto=format&fit=crop&q=80&w=800"
   },
   {
     id: "junior-mobile-developer",
@@ -184,7 +191,8 @@ export const CAREERS: CareerDetail[] = [
     ],
     futurePaths: ["Senior Mobile Engineer", "Mobile Architect", "Product Manager"],
     adjacentPaths: ["Junior Web Developer", "Software Engineer"],
-    relatedPathId: "junior-web-developer"
+    relatedPathId: "junior-web-developer",
+    image: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&q=80&w=800"
   },
   {
     id: "cybersecurity-analyst",
@@ -207,6 +215,7 @@ export const CAREERS: CareerDetail[] = [
     ],
     futurePaths: ["Penetration Tester", "Security Architect", "CISO"],
     adjacentPaths: ["Junior Network Technician", "System Administrator"],
-    relatedPathId: "junior-network-technician"
+    relatedPathId: "junior-network-technician",
+    image: "https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&fit=crop&q=80&w=800"
   }
 ];

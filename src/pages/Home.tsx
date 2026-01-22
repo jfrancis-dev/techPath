@@ -6,25 +6,25 @@ import { motion } from 'framer-motion';
 
 const features = [
   {
-    title: 'AI_Assessment',
+    title: 'Smart Assessment',
     id: '01',
     icon: 'fa-robot',
     description:
-      'Algorithmic analysis of your personality and preferences to output the optimal career path.',
+      'We analyze your personality and preferences to recommend the career path that fits you best.',
   },
   {
-    title: 'Market_Data',
+    title: 'Market Trends',
     id: '02',
     icon: 'fa-chart-line',
     description:
-      'Real-time salary variables and difficulty constants tailored for the Philippine tech ecosystem.',
+      'Real-time salary data and difficulty ratings tailored for the Philippine tech industry',
   },
   {
-    title: 'Career_Docs',
+    title: 'Career Guides',
     id: '03',
     icon: 'fa-file-lines',
     description:
-      'Detailed documentation of the 9 core IT classes, methods, and properties.',
+      'Detailed breakdowns of 9 core IT roles, including what skills you need to learn.',
   },
 ];
 
@@ -80,8 +80,7 @@ function Home() {
                     textShadow: "0 0 2px black, 0 0 2px black, 0 0 2px black",
                   }}
                 >
-                  Stop guessing. TechPath uses algorithmic analysis to debug your career choices and match you with the optimal IT role in the Philippines.
-                </p>
+              Stop guessing. TechPath uses data-driven analysis to match your personality and skills with the best IT career for you.                </p>
               </div>
 
               <div className="flex flex-col sm:flex-row gap-4">
@@ -89,27 +88,21 @@ function Home() {
                   to="/assessment"
                   className="btn-tech-primary px-8 py-4 text-base flex items-center justify-center group"
                 >
-                  START_ANALYSIS
+                  START ASSESSMENT
                   <i className="fa-solid fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
                 </Link>
                 <Link
                   to="/careers"
                   className="btn-tech-outline bg-tech-secondary px-8 py-4 text-white flex items-center justify-center"
                 >
-                  BROWSE_DATABASE
+                  EXPLORE CAREERS
                 </Link>
               </div>
 
-              <div
-                className="mt-8 flex items-center space-x-6 text-xs font-mono text-white uppercase tracking-wider"
-                style={{
-                  textShadow: "0 0 2px black, 0 0 2px black, 0 0 2px black",
-                }}
-              >
-                <span>// 9 Core Protocols</span>
-                <span>// 100% Data Driven</span>
-                <span>// PH Market Tuned</span>
-              </div>
+              <div className="mt-12 flex items-center space-x-8 text-xs font-mono text-white uppercase tracking-wider">
+                   <span className="flex items-center"><i className="fa-solid fa-check mr-2 text-tech-accent"></i> 9 Career Paths</span>
+                   <span className="flex items-center"><i className="fa-solid fa-check mr-2 text-tech-accent"></i> PH Market Data</span>
+                </div>
                 </motion.div>
           </div>
         </div>
@@ -130,14 +123,14 @@ function Home() {
           >
             <div className="max-w-2xl">
               <h2 className="text-tech-accent font-mono font-bold tracking-widest uppercase text-xs mb-4">
-                // System Features
+                // Features
               </h2>
               <h3 className="text-3xl md:text-5xl font-black text-slate-900 tracking-tight">
-                COMPILE YOUR FUTURE.<br />WITHOUT ERRORS.
+                PLAN YOUR FUTURE.<br />WITHOUT CONFUSION.
               </h3>
             </div>
             <p className="text-slate-500 text-sm font-mono mt-4 md:mt-0 max-w-xs text-right hidden md:block">
-              Documentation for the 9 core IT career paths in the PH ecosystem.
+              Comprehensive guides for the 9 core IT career paths in the PH.
             </p>
            </motion.div>
 

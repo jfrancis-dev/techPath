@@ -70,6 +70,7 @@ export interface CareerDetail {
   futurePaths: string[];
   adjacentPaths: string[];
   relatedPathId: string; // ID of another career in the list
+  image: string;
 }
 
 export type ResourceType = 'Course' | 'Video' | 'Documentation' | 'Practice';

@@ -23,7 +23,7 @@ const Navbar: React.FC = () => {
             <Link to="/" className="flex-shrink-0 flex items-center group">
               {/* Logo: Tech Terminal Style */}
               <div className="bg-slate-900 text-white px-2 py-1 font-mono font-bold text-lg tracking-tighter mr-2">
-                TP_
+                TP<span className="text-tech-accent">_</span>
               </div>
               <span className="text-xl font-bold text-slate-900 tracking-tight font-sans">
                 TechPath
@@ -49,7 +49,7 @@ const Navbar: React.FC = () => {
           <div className="hidden sm:ml-6 sm:flex sm:items-center">
             <Link to="/assessment">
               <button className="btn-tech-primary px-5 py-2 text-sm shadow-sm">
-                START_ANALYSIS
+                Take Assessment
               </button>
             </Link>
           </div>
@@ -82,7 +82,7 @@ const Navbar: React.FC = () => {
           <div className="pt-4 pb-4 px-3 border-t border-slate-100 mt-2">
              <Link to="/assessment" onClick={() => setIsOpen(false)}>
               <button className="w-full btn-tech-primary px-4 py-3 text-sm">
-                START_ANALYSIS
+                Take Assessment
               </button>
             </Link>
           </div>

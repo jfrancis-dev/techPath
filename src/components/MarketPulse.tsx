@@ -58,13 +58,13 @@ const MarketPulse: React.FC = () => {
             className="max-w-3xl"
         >
           <div className="inline-block mb-4 text-xs font-mono font-bold tracking-widest text-tech-accent uppercase">
-            // Live Market Intelligence
+            // Market Insights
           </div>
           <h2 className="text-4xl md:text-5xl font-black text-slate-900 font-sans tracking-tight mb-4 uppercase">
-            Career Demand Forecast
+            Job Demand Trends
           </h2>
           <p className="text-slate-600 text-lg border-l-4 border-tech-accent pl-4 font-mono">
-            Historical yearly job listings and projected 2026 growth.
+            See historical data and future projections for top IT roles.
           </p>
            </motion.div>
       </div>
@@ -81,7 +81,7 @@ const MarketPulse: React.FC = () => {
           >
             <div className="p-4 border-b border-slate-200 bg-slate-50">
               <h3 className="text-slate-900 font-bold font-mono uppercase text-xs tracking-wider flex justify-between items-center">
-                <span>Index.List</span>
+                <span>Careers List</span>
                 <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
               </h3>
             </div>
@@ -280,7 +280,7 @@ const MarketPulse: React.FC = () => {
                 to={`/careers/${selectedCareer.id}`}
                 className="shrink-0 text-xs font-bold font-mono uppercase text-tech-accent hover:text-tech-primary transition-colors flex items-center group"
               >
-                Full_Data_Sheet{' '}
+                View Career Details{' '}
                 <i className="fa-solid fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
               </Link>
             </div>
@@ -291,7 +291,7 @@ const MarketPulse: React.FC = () => {
         <div className="flex items-center mb-10">
           <div className="w-8 h-1 bg-tech-accent mr-4"></div>
           <h3 className="text-2xl font-black text-slate-900 font-mono uppercase tracking-tight">
-            Verified Source Data
+            Trusted Sources
           </h3>
         </div>
 
@@ -342,11 +342,11 @@ const MarketPulse: React.FC = () => {
     </p>
 
     {/* Link */}
-    <div className="mt-6 flex items-center justify-start">
-      <span className="text-xs font-bold text-slate-900 uppercase tracking-wide group-hover:underline decoration-tech-accent decoration-2 underline-offset-4 font-mono">
-        Open_Link <i className="fa-solid fa-chevron-right ml-1 text-[10px]"></i>
-      </span>
-    </div>
+   <div className="mt-6 flex items-center justify-start">
+                  <span className="text-xs font-bold text-slate-900 uppercase tracking-wide group-hover:underline decoration-tech-accent decoration-2 underline-offset-4 font-mono">
+                     Read Article <i className="fa-solid fa-chevron-right ml-1 text-[10px]"></i>
+                  </span>
+               </div>
   </div>
    </motion.a>
 
