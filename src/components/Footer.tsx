@@ -8,7 +8,7 @@ const Footer: React.FC = () => {
         <div className="flex flex-col md:flex-row justify-between items-center">
           <div className="mb-4 md:mb-0">
              <span className="text-xl font-mono font-bold text-tech-accent">TechPath<span className="text-tech-blue">_</span></span>
-             <p className="text-white text-sm mt-2">Guiding Filipino IT Students since 2025.</p>
+             <p className="text-white text-sm mt-2">Guiding Filipino IT Students since 2026.</p>
           </div>
       
         </div>
