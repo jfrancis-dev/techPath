@@ -1,3 +1,10 @@
+import img1 from '../assets/1.jpeg';
+import img2 from '../assets/2.jpg';
+import img3 from '../assets/3.webp';
+import img4 from '../assets/4.jpg';
+import img5 from '../assets/5.png';
+import img6 from '../assets/6.avif';
+
 
 export interface TrendPoint {
   period: string; // e.g., "2015"
@@ -169,7 +176,7 @@ export const INSIGHTS: MarketInsight[] = [
     summary: "TTEC highlights the most in-demand roles in the Philippines, including Data Analysts and DevOps, with competitive salary benchmarks.",
     source: "TTEC Jobs",
     url: "https://www.ttecjobs.com/en/it-and-tech-jobs-in-the-philippines-most-in-demand-roles-and-salary-expectations",
-    image:"src/assets/1.jpeg"
+    image:img1
   },
   {
     title: "DICT: 8M Digital Jobs",
@@ -177,7 +184,7 @@ export const INSIGHTS: MarketInsight[] = [
     summary: "The DICT targets 8 million digital jobs by 2028, emphasizing the massive national push for digital upskilling and tech talent.",
     source: "PNA / DICT",
     url: "https://www.pna.gov.ph/articles/1255056",
-    image:"src/assets/2.jpg"
+    image:img2
   },
   {
     title: "Top 20 IT Companies",
@@ -185,7 +192,7 @@ export const INSIGHTS: MarketInsight[] = [
     summary: "A comprehensive list of the leading IT employers in the Philippines, ranging from global consulting firms to local tech giants.",
     source: "CloudConsole PH",
     url: "https://cloudconsole.ph/top-it-companies-in-the-philippines/",
-    image:"src/assets/3.webp" 
+    image:img3
   },
   {
     title: "ICT Market Overview",
@@ -193,7 +200,7 @@ export const INSIGHTS: MarketInsight[] = [
     summary: "Official U.S. International Trade Administration guide on the Philippines' ICT sector, covering software services and BPO growth.",
     source: "Trade.gov",
     url: "https://www.trade.gov/country-commercial-guides/philippines-information-and-communications-technology",
-    image:"src/assets/4.jpg"
+    image:img4
   },
   {
     title: "PH Tech Startup Map",
@@ -201,7 +208,7 @@ export const INSIGHTS: MarketInsight[] = [
     summary: "Endeavor's extensive mapping of the Philippine tech ecosystem, highlighting the rapid growth of fintech, e-commerce, and digital entrepreneurship.",
     source: "Endeavor",
     url: "https://endeavor.org/stories/philippinetechmap/",
-    image:"src/assets/5.png"
+    image:img5
   },
   {
     title: "10 Emerging Tech Trends",
@@ -209,6 +216,6 @@ export const INSIGHTS: MarketInsight[] = [
     summary: "OED's analysis of upcoming technology waves in the Philippines, including AI adoption, cloud computing, and digital transformation trends.",
     source: "OED / AMA",
     url: "https://oed.com.ph/emerging-tech-trends-philippines/",
-    image:"src/assets/6.avif"
+    image:img6
   }
 ];
