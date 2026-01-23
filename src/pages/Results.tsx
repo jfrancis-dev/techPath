@@ -4,6 +4,8 @@ import type { AnalysisResult, CareerRecommendation } from '../types';
 import { motion } from 'framer-motion';
 import type { Variants } from 'framer-motion';
 import { api } from '../services/api';
+import { PDFDownloadLink } from '@react-pdf/renderer';
+import { AssessmentPDF } from '../components/AssessmentPDF';
 
 // Small reusable components
 const ExecutiveSummary: React.FC<{ summary: string }> = ({ summary }) => (
@@ -172,13 +174,26 @@ useEffect(() => {
   return (
     <motion.div variants={container} initial="hidden" animate="show" className="min-h-screen py-16 px-4 sm:px-6 lg:px-8 bg-tech-bg bg-grid-pattern">
       <div className="max-w-6xl mx-auto">
-        {/* Header */}
-        <motion.div variants={item} className="text-center mb-16">
-          <h1 className="text-4xl md:text-5xl font-black text-slate-900 font-sans tracking-tighter uppercase mb-8">
-            Your Professional <span className="text-slate-900 underline decoration-tech-accent decoration-4 underline-offset-4">Blueprint</span>
-          </h1>
-          <ExecutiveSummary summary={result.summary} />
-        </motion.div>
+      {/* Header */}
+      <motion.div variants={item} className="text-center mb-16">
+        <h1 className="text-4xl md:text-5xl font-black text-slate-900 font-sans tracking-tighter uppercase mb-4">
+          Your Professional <span className="text-slate-900 underline decoration-tech-accent decoration-4 underline-offset-4">Blueprint</span>
+        </h1>
+
+        {/* Download PDF Button */}
+        {result && (
+          <PDFDownloadLink
+            document={<AssessmentPDF result={result} />}
+            fileName={`TechPath_Report_${id}.pdf`}
+            className="btn-tech-primary px-6 py-3 text-xs mb-6 inline-block"
+          >
+            {({ loading }) => (loading ? 'Preparing PDF...' : 'Download Assessment Report')}
+          </PDFDownloadLink>
+        )}
+
+        <ExecutiveSummary summary={result.summary} />
+      </motion.div>
+
 
         <motion.div variants={item} className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
           <SecretWeaponCard title={result.unfairAdvantage.title} description={result.unfairAdvantage.description} />

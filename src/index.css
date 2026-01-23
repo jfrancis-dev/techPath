@@ -183,4 +183,8 @@
   }
 }
 
-
+.border-t-tech-accent {
+    border-top-style: var(--tw-border-style);
+    border-top-width: 1px;
+    border-top-color:#f97316;
+}
