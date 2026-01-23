@@ -22,11 +22,7 @@ export interface MarketInsight {
   image?: string;
 }
 
-// Estimated Annual Job Listings in Philippines (Historical Data + Forecast)
-const PERIODS = [
-  "2015", "2016", "2017", "2018", "2019", "2020", 
-  "2021", "2022", "2023", "2024", "2025", "2026"
-];
+
 
 export const CAREER_TRENDS: CareerTrend[] = [
   {
