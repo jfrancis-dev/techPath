@@ -5,7 +5,7 @@ import { motion } from 'framer-motion';
 import type { Variants } from 'framer-motion';
 import { api } from '../services/api';
 import { PDFDownloadLink } from '@react-pdf/renderer';
-import { AssessmentPDF } from '../components/AssessmentPDF';
+import  AssessmentPDF  from '../components/AssessmentPDF';
 
 // Small reusable components
 const ExecutiveSummary: React.FC<{ summary: string }> = ({ summary }) => (
