@@ -1,22 +1,5 @@
-import type { Question } from '../types';
 
-export const REALISTIC_REASONS = [
-  "The computer lab has air-conditioning.",
-  "I thought it was just installing software.",
-  "I took the ICT strand in high school, so I might as well continue.",
-  "They say it’s easier than engineering or accounting.",
-  "At least we don’t have to draw like architecture students.",
-  "It’s basically computer games but with a diploma.",
-  "Anything tech is in demand anyway.",
-  "You can freelance even with basic skills.",
-  "I know someone in IT, and they earn a lot.",
-  "I don’t want a course that requires public speaking.",
-  "I don’t know what I want yet, so IT for now.",
-  "I thought coding was just copying from YouTube tutorials.",
-  "I heard you can work abroad.",
-  "At least I’ll always be working with a computer.",
-  "Others"
-];
+import type { Question, Option } from '../types';
 
 export const YEAR_LEVELS = [
   "Incoming Student (Senior High/Freshman)",
@@ -28,545 +11,290 @@ export const YEAR_LEVELS = [
   "Career Shifter"
 ];
 
+// Helper to generate standard Likert options
+const createLikertOptions = (
+  type: 'agreement' | 'interest' | 'importance', 
+  traitKey: string,
+  questionId: number
+): Option[] => {
+  const options = [];
+  
+  if (type === 'agreement') {
+    options.push(
+      { id: `${questionId}a`, text: "Strongly disagree", value: `${traitKey}_Score=1` },
+      { id: `${questionId}b`, text: "Disagree", value: `${traitKey}_Score=2` },
+      { id: `${questionId}c`, text: "Neutral", value: `${traitKey}_Score=3` },
+      { id: `${questionId}d`, text: "Agree", value: `${traitKey}_Score=4` },
+      { id: `${questionId}e`, text: "Strongly agree", value: `${traitKey}_Score=5` }
+    );
+  } else if (type === 'interest') {
+    options.push(
+      { id: `${questionId}a`, text: "Strongly dislike", value: `${traitKey}_Interest=1` },
+      { id: `${questionId}b`, text: "Dislike", value: `${traitKey}_Interest=2` },
+      { id: `${questionId}c`, text: "Not sure", value: `${traitKey}_Interest=3` },
+      { id: `${questionId}d`, text: "Like", value: `${traitKey}_Interest=4` },
+      { id: `${questionId}e`, text: "Strongly like", value: `${traitKey}_Interest=5` }
+    );
+  } else if (type === 'importance') {
+    options.push(
+      { id: `${questionId}a`, text: "Not important", value: `${traitKey}_Value=1` },
+      { id: `${questionId}b`, text: "Slightly important", value: `${traitKey}_Value=2` },
+      { id: `${questionId}c`, text: "Somewhat important", value: `${traitKey}_Value=3` },
+      { id: `${questionId}d`, text: "Important", value: `${traitKey}_Value=4` },
+      { id: `${questionId}e`, text: "Very important", value: `${traitKey}_Value=5` }
+    );
+  }
+  return options;
+};
+
 export const QUESTIONS: Question[] = [
+  // --- Section 1: Self-Description (Personality & Preferences) ---
   {
     id: 1,
-    text: "How do you handle pressure when solving problems?",
-    category: "workstyle",
-    options: [
-      { id: "1a", text: "I get nervous and usually ask for help rather than solve alone.", value: 'handles_pressure="Gets nervous; asks for help"' },
-      { id: "1b", text: "I solve small problems with help.", value: 'handles_pressure="Solves small problems under pressure with guidance"' },
-      { id: "1c", text: "I solve problems on my own sometimes.", value: 'handles_pressure="Solves moderate problems under pressure independently at times"' },
-      { id: "1d", text: "I solve difficult problems on my own.", value: 'handles_pressure="Solves difficult problems under pressure independently"' },
-      { id: "1e", text: "I solve complex problems under pressure very well.", value: 'handles_pressure="Consistently solves complex problems under pressure successfully"' },
-    ],
+    text: "I enjoy working in a team and interacting with others.",
+    category: "personality",
+    options: createLikertOptions('agreement', 'Teamwork', 1)
   },
   {
     id: 2,
-    text: "What role do you usually take in a team?",
-    category: "workstyle",
-    options: [
-      { id: "2a", text: "I help with small tasks when asked but don’t take responsibility.", value: 'team_role="Helps with small tasks when asked"' },
-      { id: "2b", text: "I did small tasks with guidance from teammates.", value: 'team_role="Handles small tasks with guidance"' },
-      { id: "2c", text: "I handled moderate responsibilities on a team.", value: 'team_role="Manages moderate responsibilities independently"' },
-      { id: "2d", text: "I led small projects and organized teammates.", value: 'team_role="Leads small projects; organizes team"' },
-      { id: "2e", text: "I led and completed multiple projects, coordinating teams.", value: 'team_role="Leads and completes multiple projects; coordinates teams"' },
-    ],
+    text: "I prefer organizing my tasks and workspace in detail.",
+    category: "personality",
+    options: createLikertOptions('agreement', 'Conscientiousness_Detail', 2)
   },
   {
     id: 3,
-    text: "How do you adapt to new tools or systems?",
-    category: "technical",
-    options: [
-      { id: "3a", text: "I have seen tutorials or demos but haven’t used the tools myself yet.", value: 'tool_adapt="Basic awareness; not applied tools"' },
-      { id: "3b", text: "I tried new tools with guidance from others.", value: 'tool_adapt="Uses new tools with guidance"' },
-      { id: "3c", text: "I used new tools independently for small tasks.", value: 'tool_adapt="Uses tools independently for simple tasks"' },
-      { id: "3d", text: "I applied new tools effectively in projects.", value: 'tool_adapt="Applies tools effectively in projects"' },
-      { id: "3e", text: "I mastered several tools and used them in multiple projects.", value: 'tool_adapt="Masters tools quickly and uses across projects"' },
-    ],
+    text: "I am comfortable leading a group project or taking initiative.",
+    category: "personality",
+    options: createLikertOptions('agreement', 'Leadership', 3)
   },
   {
     id: 4,
-    text: "How do you handle repetitive tasks?",
-    category: "workstyle",
-    options: [
-      { id: "4a", text: "I can do small repetitive tasks if asked but prefer not to lead them.", value: 'repetitive_tasks="Does small repetitive tasks when asked"' },
-      { id: "4b", text: "I completed small repetitive tasks with help.", value: 'repetitive_tasks="Completes small repetitive tasks with guidance"' },
-      { id: "4c", text: "I completed repetitive tasks independently at times.", value: 'repetitive_tasks="Handles repetitive tasks independently sometimes"' },
-      { id: "4d", text: "I perform repetitive tasks efficiently on my own.", value: 'repetitive_tasks="Performs repetitive tasks efficiently independently"' },
-      { id: "4e", text: "I improved and automated repetitive tasks independently.", value: 'repetitive_tasks="Improves/automates repetitive tasks independently"' },
-    ],
+    text: "I like trying new ideas and solving complex problems.",
+    category: "personality",
+    options: createLikertOptions('agreement', 'Openness_ProblemSolving', 4)
   },
   {
     id: 5,
-    text: "How is your attention to detail?",
-    category: "workstyle",
-    options: [
-      { id: "5a", text: "I sometimes notice small mistakes but don’t usually fix them myself.", value: 'detail="Notices small mistakes; limited correction"' },
-      { id: "5b", text: "I corrected small mistakes with guidance.", value: 'detail="Corrects small mistakes with guidance"' },
-      { id: "5c", text: "I fixed moderate mistakes independently in my work.", value: 'detail="Fixes moderate mistakes independently"' },
-      { id: "5d", text: "I consistently find and fix mistakes on my tasks.", value: 'detail="Consistently finds and fixes mistakes"' },
-      { id: "5e", text: "I review and improve work for high accuracy across projects.", value: 'detail="Reviews and improves work for high accuracy"' },
-    ],
+    text: "I feel at ease helping people who have questions or problems.",
+    category: "personality",
+    options: createLikertOptions('agreement', 'Helping_Altruism', 5)
   },
   {
     id: 6,
-    text: "How do you explain technical concepts to others?",
-    category: "workstyle",
-    options: [
-      { id: "6a", text: "I occasionally explain very simple things to friends or family.", value: 'explain_tech="Occasionally explains very simple ideas"' },
-      { id: "6b", text: "I help others with small tasks using step hints.", value: 'explain_tech="Helps small tasks with step hints"' },
-      { id: "6c", text: "I explain concepts independently in small situations.", value: 'explain_tech="Explains basic concepts independently"' },
-      { id: "6d", text: "I regularly teach or guide people on technical topics.", value: 'explain_tech="Regularly guides others in technical topics"' },
-      { id: "6e", text: "I mentor others and create clear step-by-step explanations.", value: 'explain_tech="Mentors and creates clear step-by-step guidance"' },
-    ],
+    text: "I handle unexpected changes or problems without much stress.",
+    category: "personality",
+    options: createLikertOptions('agreement', 'Emotional_Stability', 6)
   },
   {
     id: 7,
-    text: "How do you manage several tasks at once?",
-    category: "workstyle",
-    options: [
-      { id: "7a", text: "I manage only one small task at a time and prefer reminders.", value: 'multitask="Manages one small task at a time with reminders"' },
-      { id: "7b", text: "I managed small tasks with reminders and help.", value: 'multitask="Manages small tasks with reminders/guidance"' },
-      { id: "7c", text: "I balanced moderate tasks independently at times.", value: 'multitask="Balances moderate tasks independently sometimes"' },
-      { id: "7d", text: "I usually plan and complete multiple tasks successfully.", value: 'multitask="Plans and completes multiple tasks successfully"' },
-      { id: "7e", text: "I consistently coordinate and finish many tasks efficiently.", value: 'multitask="Coordinates and finishes many tasks efficiently"' },
-    ],
+    text: "I prefer working on clear, structured tasks rather than vague ones.",
+    category: "personality",
+    options: createLikertOptions('agreement', 'Structure_Preference', 7)
   },
   {
     id: 8,
-    text: "How do you respond after a mistake or failure?",
-    category: "workstyle",
-    options: [
-      { id: "8a", text: "I usually ask someone else to help fix it and learn from watching.", value: 'mistake_response="Seeks help to fix mistakes; learns by watching"' },
-      { id: "8b", text: "I fixed small mistakes after guidance.", value: 'mistake_response="Fixes small mistakes with guidance"' },
-      { id: "8c", text: "I learned and improved after moderate mistakes.", value: 'mistake_response="Learns and improves after moderate mistakes"' },
-      { id: "8d", text: "I reflect and fix mistakes on my own.", value: 'mistake_response="Reflects and fixes mistakes independently"' },
-      { id: "8e", text: "I systematically apply lessons from mistakes to improve work.", value: 'mistake_response="Systematically applies lessons to improve work"' },
-    ],
+    text: "I often set high goals and work hard to achieve them.",
+    category: "personality",
+    options: createLikertOptions('agreement', 'Achievement_Striving', 8)
   },
   {
     id: 9,
-    text: "Solving technical issues (computers, software, devices):",
-    category: "technical",
-    options: [
-      { id: "9a", text: "I’ve watched fixes and read guides but rarely try fixes myself.", value: 'tech_troubleshoot="Basic exposure to troubleshooting; rarely acts"' },
-      { id: "9b", text: "I fixed small issues with guidance.", value: 'tech_troubleshoot="Fixes small issues with guidance"' },
-      { id: "9c", text: "I fixed moderate issues independently sometimes.", value: 'tech_troubleshoot="Fixes moderate issues independently sometimes"' },
-      { id: "9d", text: "I usually fix technical issues on my own.", value: 'tech_troubleshoot="Usually fixes technical issues independently"' },
-      { id: "9e", text: "I consistently resolve complex technical problems independently.", value: 'tech_troubleshoot="Consistently resolves complex technical issues independently"' },
-    ],
+    text: "I enjoy explaining technical things to people who are not experts.",
+    category: "personality",
+    options: createLikertOptions('agreement', 'Communication_Tech', 9)
   },
   {
     id: 10,
-    text: "Following technical instructions (install/config steps):",
-    category: "technical",
-    options: [
-      { id: "10a", text: "I have watched others follow instructions and need help to do them.", value: 'follow_instructions="Needs help to follow technical instructions"' },
-      { id: "10b", text: "I followed instructions with help.", value: 'follow_instructions="Follows instructions with guidance"' },
-      { id: "10c", text: "I followed instructions correctly for small tasks.", value: 'follow_instructions="Follows instructions correctly for simple tasks"' },
-      { id: "10d", text: "I follow instructions accurately for most tasks.", value: 'follow_instructions="Follows instructions accurately for most tasks"' },
-      { id: "10e", text: "I consistently implement complex instructions without help.", value: 'follow_instructions="Implements complex instructions independently"' },
-    ],
+    text: "I feel energized after long discussions or meetings with colleagues.",
+    category: "personality",
+    options: createLikertOptions('agreement', 'Extraversion', 10)
   },
+
+  // --- Section 2: Interest/Task Preferences (RIASEC-oriented) ---
   {
     id: 11,
-    text: "Coding / scripting experience:",
-    category: "technical",
-    options: [
-      { id: "11a", text: "I have looked at code examples but haven’t tried writing code yet.", value: 'coding_exp="Seen code examples; no hands-on coding"' },
-      { id: "11b", text: "I wrote tiny code snippets with help.", value: 'coding_exp="Writes tiny code snippets with guidance"' },
-      { id: "11c", text: "I completed simple coding exercises independently.", value: 'coding_exp="Completes simple coding exercises independently"' },
-      { id: "11d", text: "I built moderate coding projects successfully.", value: 'coding_exp="Builds moderate coding projects"' },
-      { id: "11e", text: "I completed multiple advanced coding projects independently.", value: 'coding_exp="Completes multiple advanced projects independently"' },
-    ],
+    text: "Diagnosing and fixing computer or network problems.",
+    category: "interest",
+    options: createLikertOptions('interest', 'Realistic_Support', 11)
   },
   {
     id: 12,
-    text: "Working with structured data / spreadsheets:",
-    category: "technical",
-    options: [
-      { id: "12a", text: "I’m aware of spreadsheets and charts but haven’t handled them much.", value: 'data_work="Basic familiarity with spreadsheets; limited practice"' },
-      { id: "12b", text: "I handled simple spreadsheets with guidance.", value: 'data_work="Handles simple spreadsheets with guidance"' },
-      { id: "12c", text: "I completed small data tasks independently.", value: 'data_work="Completes small data tasks independently"' },
-      { id: "12d", text: "I handled moderate datasets and reports successfully.", value: 'data_work="Handles moderate datasets and reports"' },
-      { id: "12e", text: "I manage large datasets and automate reports independently.", value: 'data_work="Manages large datasets and automates reports independently"' },
-    ],
+    text: "Writing and debugging code to create software or apps.",
+    category: "interest",
+    options: createLikertOptions('interest', 'Investigative_Coding', 12)
   },
   {
     id: 13,
-    text: "Finding and fixing system/workflow errors:",
-    category: "technical",
-    options: [
-      { id: "13a", text: "I notice problems sometimes but usually don’t try to fix them.", value: 'error_fixing="Notices problems; limited fixing"' },
-      { id: "13b", text: "I fixed small errors with help.", value: 'error_fixing="Fixes small errors with guidance"' },
-      { id: "13c", text: "I fixed moderate errors independently.", value: 'error_fixing="Fixes moderate errors independently"' },
-      { id: "13d", text: "I regularly identify and fix errors in workflows.", value: 'error_fixing="Regularly identifies and fixes workflow errors"' },
-      { id: "13e", text: "I diagnose and fix complex systemic issues independently.", value: 'error_fixing="Diagnoses and fixes complex systemic issues"' },
-    ],
+    text: "Designing the look and feel of a website or mobile app.",
+    category: "interest",
+    options: createLikertOptions('interest', 'Artistic_Design', 13)
   },
   {
     id: 14,
-    text: "Networks, servers, or device setup experience:",
-    category: "technical",
-    options: [
-      { id: "14a", text: "I know the basic ideas (router, server) but haven’t configured them.", value: 'network_exp="Basic knowledge of networks; no config experience"' },
-      { id: "14b", text: "I helped small setups under guidance.", value: 'network_exp="Assisted small setups with guidance"' },
-      { id: "14c", text: "I configured basic networks/devices independently.", value: 'network_exp="Configured basic networks/devices independently"' },
-      { id: "14d", text: "I configured moderate network/server setups successfully.", value: 'network_exp="Configured moderate networks/servers"' },
-      { id: "14e", text: "I configured complex networks/servers/devices independently.", value: 'network_exp="Configured complex networks/servers/devices independently"' },
-    ],
+    text: "Checking software for bugs and ensuring quality.",
+    category: "interest",
+    options: createLikertOptions('interest', 'Conventional_QA', 14)
   },
   {
     id: 15,
-    text: "Learning new software tools:",
-    category: "technical",
-    options: [
-      { id: "15a", text: "I watch tutorial videos about new tools but rarely try them myself.", value: 'learn_tools="Watches tutorials; limited hands-on"' },
-      { id: "15b", text: "I tried tools with guidance.", value: 'learn_tools="Tries tools with guidance"' },
-      { id: "15c", text: "I used new tools independently for simple tasks.", value: 'learn_tools="Uses tools independently for simple tasks"' },
-      { id: "15d", text: "I used new tools effectively in projects.", value: 'learn_tools="Uses tools effectively in projects"' },
-      { id: "15e", text: "I learned and applied many tools across projects independently.", value: 'learn_tools="Learns and applies many tools across projects independently"' },
-    ],
+    text: "Analyzing data to find patterns or insights.",
+    category: "interest",
+    options: createLikertOptions('interest', 'Investigative_Data', 15)
   },
   {
     id: 16,
-    text: "Problem-solving by trial-and-error:",
-    category: "workstyle",
-    options: [
-      { id: "16a", text: "I prefer not to experiment; I usually follow others’ steps.", value: 'trial_error="Avoids experimenting; follows others\' steps"' },
-      { id: "16b", text: "I solved small problems by trial-and-error with help.", value: 'trial_error="Solves small problems by trial-and-error with help"' },
-      { id: "16c", text: "I solved moderate problems independently using trial-and-error.", value: 'trial_error="Solves moderate problems with trial-and-error independently"' },
-      { id: "16d", text: "I often solve problems independently by experimenting.", value: 'trial_error="Frequently solves problems independently via experimentation"' },
-      { id: "16e", text: "I consistently solve difficult problems independently through trials.", value: 'trial_error="Consistently solves difficult problems via trial-and-error"' },
-    ],
+    text: "Helping a customer solve a problem over a phone call or online chat.",
+    category: "interest",
+    options: createLikertOptions('interest', 'Social_Support', 16)
   },
   {
     id: 17,
-    text: "Which IT field do you most engage with?",
-    category: "technical",
-    options: [
-      { id: "17a", text: "I’m generally curious about IT but haven’t worked on hands-on tasks.", value: 'field_engagement="Curious about IT; minimal hands-on"' },
-      { id: "17b", text: "I practice small IT Support / Helpdesk tasks.", value: 'field_engagement="Practices small IT Support/Helpdesk tasks"' },
-      { id: "17c", text: "I build simple Web/Mobile examples or exercises.", value: 'field_engagement="Builds simple Web/Mobile examples"' },
-      { id: "17d", text: "I do data tasks, QA, or basic cybersecurity exercises.", value: 'field_engagement="Performs data/QA/basic cybersecurity tasks"' },
-      { id: "17e", text: "I try tasks across multiple IT fields in real projects.", value: 'field_engagement="Attempts tasks across multiple IT fields in projects"' },
-    ],
+    text: "Configuring or setting up network hardware (routers, cables, etc.).",
+    category: "interest",
+    options: createLikertOptions('interest', 'Realistic_Networking', 17)
   },
   {
     id: 18,
-    text: "How clear are your top 3 IT interests?",
-    category: "personality",
-    options: [
-      { id: "18a", text: "I don’t have clear interests yet; I’m still exploring options.", value: 'top3_clarity="No clear interests yet"' },
-      { id: "18b", text: "I have vague interests from brief exposure.", value: 'top3_clarity="Vague interests from limited exposure"' },
-      { id: "18c", text: "I have some preferences from small hands-on tasks.", value: 'top3_clarity="Some preferences from small hands-on tasks"' },
-      { id: "18d", text: "I have clear preferences based on real experience.", value: 'top3_clarity="Clear preferences based on experience"' },
-      { id: "18e", text: "I have well-defined top 3 interests supported by projects.", value: 'top3_clarity="Well-defined top 3 interests supported by projects"' },
-    ],
+    text: "Solving complex logical puzzles or technical challenges.",
+    category: "interest",
+    options: createLikertOptions('interest', 'Investigative_Logic', 18)
   },
   {
     id: 19,
-    text: "Which tasks do you enjoy most?",
-    category: "technical",
-    options: [
-      { id: "19a", text: "I don’t yet have a tech task I enjoy doing regularly.", value: 'task_preference="No clear task preference yet"' },
-      { id: "19b", text: "I enjoy small troubleshooting or coding tasks sometimes.", value: 'task_preference="Enjoys small troubleshooting/coding occasionally"' },
-      { id: "19c", text: "I enjoy building or analyzing small projects independently.", value: 'task_preference="Enjoys building/analyzing small projects independently"' },
-      { id: "19d", text: "I enjoy complex tasks regularly in one area.", value: 'task_preference="Enjoys complex tasks regularly in one area"' },
-      { id: "19e", text: "I enjoy and lead complex tasks across several areas.", value: 'task_preference="Leads and enjoys complex tasks across areas"' },
-    ],
+    text: "Working on creative tech projects like game or app design.",
+    category: "interest",
+    options: createLikertOptions('interest', 'Artistic_CreativeDev', 19)
   },
   {
     id: 20,
-    text: "Tech projects completed:",
-    category: "technical",
-    options: [
-      { id: "20a", text: "I haven’t completed any tech projects so far.", value: 'projects_completed="No projects completed"' },
-      { id: "20b", text: "I completed tiny projects with guidance.", value: 'projects_completed="Completed tiny projects with guidance"' },
-      { id: "20c", text: "I completed small projects independently.", value: 'projects_completed="Completed small projects independently"' },
-      { id: "20d", text: "I completed moderate projects successfully.", value: 'projects_completed="Completed moderate projects successfully"' },
-      { id: "20e", text: "I completed multiple substantial projects independently.", value: 'projects_completed="Completed multiple substantial projects independently"' },
-    ],
+    text: "Learning new programming languages or technologies on my own.",
+    category: "interest",
+    options: createLikertOptions('interest', 'Investigative_Learning', 20)
   },
   {
     id: 21,
-    text: "Preferred work environment (office/remote/hybrid):",
-    category: "workstyle",
-    options: [
-      { id: "21a", text: "I don’t have experience with workplace setups yet.", value: 'work_env="No direct workplace experience"' },
-      { id: "21b", text: "I did small tasks in an office-style setting with help.", value: 'work_env="Did small office-style tasks with guidance"' },
-      { id: "21c", text: "I worked on remote or hybrid tasks sometimes independently.", value: 'work_env="Worked remote/hybrid on some tasks independently"' },
-      { id: "21d", text: "I work effectively in flexible or hybrid setups.", value: 'work_env="Works effectively in flexible/hybrid setups"' },
-      { id: "21e", text: "I have independently adapted to multiple work environments.", value: 'work_env="Adapted independently to multiple work environments"' },
-    ],
+    text: "Investigating security incidents to protect computer systems.",
+    category: "interest",
+    options: createLikertOptions('interest', 'Investigative_Security', 21)
   },
+
+  // --- Section 3: Work Values and Preferences ---
   {
     id: 22,
-    text: "Helping non-technical people:",
-    category: "personality",
-    options: [
-      { id: "22a", text: "I sometimes show simple steps but only in small and informal ways.", value: 'help_nontech="Occasionally helps with very simple steps"' },
-      { id: "22b", text: "I assist non-technical people with guidance.", value: 'help_nontech="Assists non-technical people with guidance"' },
-      { id: "22c", text: "I help non-technical people independently sometimes.", value: 'help_nontech="Helps non-technical users independently sometimes"' },
-      { id: "22d", text: "I regularly help non-technical users solve problems.", value: 'help_nontech="Regularly helps non-technical users"' },
-      { id: "22e", text: "I mentor and teach non-technical users clearly and often.", value: 'help_nontech="Mentors and teaches non-technical users frequently"' },
-    ],
+    text: "High salary and financial rewards.",
+    category: "values",
+    options: createLikertOptions('importance', 'Value_Money', 22)
   },
   {
     id: 23,
-    text: "Preferred role focus (Coding / Support / Analysis / Infra):",
-    category: "technical",
-    options: [
-      { id: "23a", text: "I’ve tried bits of several roles but can’t pick a focus yet.", value: 'role_focus="Tried some role tasks; no focus yet"' },
-      { id: "23b", text: "I did small tasks in one role with help.", value: 'role_focus="Performs small tasks in one role with guidance"' },
-      { id: "23c", text: "I handle moderate tasks in one role independently.", value: 'role_focus="Handles moderate tasks in one role independently"' },
-      { id: "23d", text: "I work independently in a chosen role with good results.", value: 'role_focus="Works independently in chosen role"' },
-      { id: "23e", text: "I perform and switch between multiple roles independently.", value: 'role_focus="Performs and switches between multiple roles independently"' },
-    ],
+    text: "Job stability and security (steady income, permanent position).",
+    category: "values",
+    options: createLikertOptions('importance', 'Value_Security', 23)
   },
   {
     id: 24,
-    text: "What drives you to study IT?",
-    category: "personality",
-    options: [
-      { id: "24a", text: "I’m curious about tech and like watching how tools work.", value: 'motivation="Curious; enjoys learning about tools"' },
-      { id: "24b", text: "I try small IT tasks because others encouraged me.", value: 'motivation="Does small IT tasks due to encouragement"' },
-      { id: "24c", text: "I learn IT through small independent projects.", value: 'motivation="Learns through small independent projects"' },
-      { id: "24d", text: "I actively build skills and follow a learning routine.", value: 'motivation="Actively builds skills; follows routine"' },
-      { id: "24e", text: "I pursue many projects and consistently grow IT skills.", value: 'motivation="Pursues many projects; consistent skill growth"' },
-    ],
+    text: "Opportunities for personal achievement and advancement.",
+    category: "values",
+    options: createLikertOptions('importance', 'Value_Achievement', 24)
   },
   {
     id: 25,
-    text: "Clarity of your first-job success goals",
-    category: "personality",
-    options: [
-      { id: "25a", text: "I don’t know what success looks like for my first job yet.", value: 'first_job_goals="No clear idea of first-job success"' },
-      { id: "25b", text: "I have vague goals from limited exposure.", value: 'first_job_goals="Vague goals from limited exposure"' },
-      { id: "25c", text: "I have some concrete goals from small projects.", value: 'first_job_goals="Some concrete goals from small projects"' },
-      { id: "25d", text: "I have clear goals and steps to follow.", value: 'first_job_goals="Clear goals with steps to follow"' },
-      { id: "25e", text: "I have a defined plan and trackable steps toward that role.", value: 'first_job_goals="Defined plan with trackable steps"' },
-    ],
+    text: "Working in a supportive team with friendly co-workers.",
+    category: "values",
+    options: createLikertOptions('importance', 'Value_Relationships', 25)
   },
   {
     id: 26,
-    text: "How focused are you on future-proof skills?",
-    category: "technical",
-    options: [
-      { id: "26a", text: "I read about trends sometimes but haven’t practiced new skills.", value: 'future_skills_focus="Reads trends; limited practice"' },
-      { id: "26b", text: "I try basic new skills with help.", value: 'future_skills_focus="Tries basic new skills with guidance"' },
-      { id: "26c", text: "I learn relevant skills independently sometimes.", value: 'future_skills_focus="Learns relevant skills independently sometimes"' },
-      { id: "26d", text: "I actively build in-demand skills regularly.", value: 'future_skills_focus="Actively builds in-demand skills regularly"' },
-      { id: "26e", text: "I continuously learn emerging skills and apply them in projects.", value: 'future_skills_focus="Continuously learns and applies emerging skills"' },
-    ],
+    text: "Having a creative, flexible work environment.",
+    category: "values",
+    options: createLikertOptions('importance', 'Value_Creativity', 26)
   },
   {
     id: 27,
-    text: "How do you prefer to learn (self vs course)?",
-    category: "workstyle",
-    options: [
-      { id: "27a", text: "I prefer watching videos or reading to start learning new topics.", value: 'learning_preference="Prefers videos/reading to begin learning"' },
-      { id: "27b", text: "I learn with help in guided sessions.", value: 'learning_preference="Learns with guided sessions"' },
-      { id: "27c", text: "I learn some topics independently.", value: 'learning_preference="Learns some topics independently"' },
-      { id: "27d", text: "I use both structured courses and independent practice regularly.", value: 'learning_preference="Combines structured courses and independent practice"' },
-      { id: "27e", text: "I complete courses and independent projects consistently.", value: 'learning_preference="Completes courses and projects consistently"' },
-    ],
+    text: "Learning and professional development opportunities.",
+    category: "values",
+    options: createLikertOptions('importance', 'Value_Growth', 27)
   },
   {
     id: 28,
-    text: "Balancing school and self-learning",
-    category: "workstyle",
-    options: [
-      { id: "28a", text: "I find it hard to fit extra learning into my schedule right now.", value: 'balance_school_learning="Struggles to fit self-learning into schedule"' },
-      { id: "28b", text: "I balance sometimes with reminders.", value: 'balance_school_learning="Balances sometimes with reminders"' },
-      { id: "28c", text: "I manage school and learning moderately well.", value: 'balance_school_learning="Manages school and learning moderately well"' },
-      { id: "28d", text: "I usually balance both and meet deadlines.", value: 'balance_school_learning="Usually balances academics and learning"' },
-      { id: "28e", text: "I consistently balance academics and self-learning effectively.", value: 'balance_school_learning="Consistently balances academics and self-learning"' },
-    ],
+    text: "Doing work that helps other people or the community.",
+    category: "values",
+    options: createLikertOptions('importance', 'Value_Helping', 28)
   },
   {
     id: 29,
-    text: "Importance of helping others / impact",
-    category: "personality",
-    options: [
-      { id: "29a", text: "I like helping sometimes but haven’t led any initiatives.", value: 'helping_impact="Helps sometimes; no leadership experience"' },
-      { id: "29b", text: "I help occasionally when asked.", value: 'helping_impact="Helps occasionally when asked"' },
-      { id: "29c", text: "I help independently in some situations.", value: 'helping_impact="Helps independently in some situations"' },
-      { id: "29d", text: "I regularly help and contribute to team outcomes.", value: 'helping_impact="Regularly helps and contributes to teams"' },
-      { id: "29e", text: "I lead initiatives that help others and create impact.", value: 'helping_impact="Leads initiatives that help others and create impact"' },
-    ],
+    text: "Clear guidance and supervision from managers.",
+    category: "values",
+    options: createLikertOptions('importance', 'Value_Guidance', 29)
   },
+
+  // --- Section 4: Work Environment and Learning ---
   {
     id: 30,
-    text: "Hours per week you spend learning IT (what you actually do):",
-    category: "workstyle",
+    text: "Which setting do you prefer for work/study?",
+    category: "environment",
     options: [
-      { id: "30a", text: "Less than 2 hours/week (mostly watching videos).", value: 'hours_per_week="Less than 2 hours/week; passive learning"' },
-      { id: "30b", text: "I spend 2–4 hours/week practicing small tasks.", value: 'hours_per_week="2–4 hours/week; practices small tasks"' },
-      { id: "30c", text: "I spend 5–7 hours/week on small projects or exercises.", value: 'hours_per_week="5–7 hours/week; works on small projects"' },
-      { id: "30d", text: "I spend 8–10 hours/week building projects independently.", value: 'hours_per_week="8–10 hours/week; builds projects independently"' },
-      { id: "30e", text: "I spend >10 hours/week on multiple projects and studies.", value: 'hours_per_week="More than 10 hours/week; multiple projects"' },
-    ],
+      { id: "30a", text: "A fast-paced office with lots of changes", value: "Environment_FastPaced" },
+      { id: "30b", text: "A quiet office or at home with a steady routine", value: "Environment_QuietRoutine" },
+      { id: "30c", text: "An outdoor or field environment", value: "Environment_Field" },
+      { id: "30d", text: "A creative open space (e.g. design lab)", value: "Environment_Creative" },
+      { id: "30e", text: "No preference – I can adapt", value: "Environment_Adaptable" }
+    ]
   },
   {
     id: 31,
-    text: "Preferred learning format (what you use):",
-    category: "workstyle",
+    text: "How do you prefer to solve a challenging work problem?",
+    category: "environment",
     options: [
-      { id: "31a", text: "Mostly learn by watching videos or reading articles.", value: 'learning_format="Learns mostly via videos/articles"' },
-      { id: "31b", text: "I follow short guided exercises occasionally.", value: 'learning_format="Follows short guided exercises"' },
-      { id: "31c", text: "I practice by doing small hands-on tasks.", value: 'learning_format="Practices via small hands-on tasks"' },
-      { id: "31d", text: "I complete structured online courses and exercises.", value: 'learning_format="Completes structured online courses"' },
-      { id: "31e", text: "I combine courses and hands-on projects regularly.", value: 'learning_format="Combines courses and hands-on projects"' },
-    ],
+      { id: "31a", text: "Collaborate and discuss with the team", value: "Solver_Collaborative" },
+      { id: "31b", text: "Research and analyze before deciding", value: "Solver_Analytical" },
+      { id: "31c", text: "Experiment quickly with trial and error", value: "Solver_Experimental" },
+      { id: "31d", text: "Seek guidance from a mentor or supervisor", value: "Solver_Guided" },
+      { id: "31e", text: "Work independently using logical steps", value: "Solver_Independent" }
+    ]
   },
   {
     id: 32,
-    text: "Remote / freelance / international experience (what you actually did):",
-    category: "workstyle",
+    text: "What motivates you most in a job?",
+    category: "environment",
     options: [
-      { id: "32a", text: "I haven’t tried remote or freelance work yet.", value: 'remote_experience="No remote/freelance experience"' },
-      { id: "32b", text: "I completed small remote tasks with guidance.", value: 'remote_experience="Completed small remote tasks with guidance"' },
-      { id: "32c", text: "I handled moderate remote tasks independently.", value: 'remote_experience="Handled moderate remote tasks independently"' },
-      { id: "32d", text: "I worked remotely/freelance on real tasks confidently.", value: 'remote_experience="Worked remotely/freelance on real tasks confidently"' },
-      { id: "32e", text: "I consistently work on remote/international projects successfully.", value: 'remote_experience="Consistently works on remote/international projects"' },
-    ],
+      { id: "32a", text: "Helping customers or clients directly", value: "Motivator_Helping" },
+      { id: "32b", text: "Building or creating something new", value: "Motivator_Building" },
+      { id: "32c", text: "Earning recognition or promotions", value: "Motivator_Recognition" },
+      { id: "32d", text: "Having a reliable routine each day", value: "Motivator_Routine" },
+      { id: "32e", text: "Learning and solving difficult tasks", value: "Motivator_Learning" }
+    ]
   },
+
+  // --- Section 5: Self-Efficacy & Learning Confidence ---
   {
     id: 33,
-    text: "Limitations that affect learning (what you face):",
-    category: "workstyle",
-    options: [
-      { id: "33a", text: "I have limited time or access to tools which makes practice hard.", value: 'limitations="Significant time/tools constraints"' },
-      { id: "33b", text: "I face some limitations and manage small tasks with help.", value: 'limitations="Some limitations; manages small tasks with help"' },
-      { id: "33c", text: "I have moderate limitations but complete moderate tasks.", value: 'limitations="Moderate limitations; completes moderate tasks"' },
-      { id: "33d", text: "I have minor limitations and usually work around them.", value: 'limitations="Minor limitations; usually works around them"' },
-      { id: "33e", text: "I have good access to time and tools and face no major limits.", value: 'limitations="Good access to time/tools; no major limits"' },
-    ],
+    text: "I believe I can learn difficult technical skills if I put in enough effort.",
+    category: "self_efficacy",
+    options: createLikertOptions('agreement', 'SelfEfficacy_General', 33)
   },
   {
     id: 34,
-    text: "Focus and distraction management (how you actually behave):",
-    category: "workstyle",
-    options: [
-      { id: "34a", text: "I get distracted easily and have trouble finishing practice sessions.", value: 'focus="Easily distracted; trouble finishing tasks"' },
-      { id: "34b", text: "I need reminders to focus for small tasks.", value: 'focus="Needs reminders to focus on small tasks"' },
-      { id: "34c", text: "I focus for moderate tasks sometimes.", value: 'focus="Focuses for moderate tasks sometimes"' },
-      { id: "34d", text: "I maintain focus on most learning sessions.", value: 'focus="Maintains focus on most learning sessions"' },
-      { id: "34e", text: "I consistently maintain strong focus and finish tasks.", value: 'focus="Consistently maintains strong focus and finishes tasks"' },
-    ],
+    text: "When I don’t understand something technical at first, I keep trying until I figure it out.",
+    category: "self_efficacy",
+    options: createLikertOptions('agreement', 'SelfEfficacy_Persistence', 34)
   },
   {
     id: 35,
-    text: "Apps / websites / software projects completed:",
-    category: "technical",
-    options: [
-      { id: "35a", text: "I haven’t built any apps or websites yet.", value: 'projects_apps="No apps/web projects completed"' },
-      { id: "35b", text: "I built tiny projects with guidance.", value: 'projects_apps="Built tiny projects with guidance"' },
-      { id: "35c", text: "I built small projects independently.", value: 'projects_apps="Built small projects independently"' },
-      { id: "35d", text: "I completed moderate projects successfully.", value: 'projects_apps="Completed moderate projects successfully"' },
-      { id: "35e", text: "I completed multiple substantial projects independently.", value: 'projects_apps="Completed multiple substantial projects independently"' },
-    ],
+    text: "I am confident I can learn new software, tools, or systems even without much guidance.",
+    category: "self_efficacy",
+    options: createLikertOptions('agreement', 'SelfEfficacy_Independence', 35)
   },
   {
     id: 36,
-    text: "Solving tech problems for self or others:",
-    category: "technical",
-    options: [
-      { id: "36a", text: "I haven’t solved tech problems for others yet; I usually ask for help.", value: 'problem_solving_for_others="No problem-solving for others yet"' },
-      { id: "36b", text: "I fixed small problems with help.", value: 'problem_solving_for_others="Fixed small problems with guidance"' },
-      { id: "36c", text: "I fixed moderate problems independently.", value: 'problem_solving_for_others="Fixed moderate problems independently"' },
-      { id: "36d", text: "I fixed challenging problems for others successfully.", value: 'problem_solving_for_others="Fixed challenging problems for others"' },
-      { id: "36e", text: "I regularly solve complex problems for users and projects.", value: 'problem_solving_for_others="Regularly solves complex problems for users/projects"' },
-    ],
+    text: "Making mistakes while learning technology does not discourage me.",
+    category: "self_efficacy",
+    options: createLikertOptions('agreement', 'SelfEfficacy_ErrorTolerance', 36)
   },
   {
     id: 37,
-    text: "Data analysis / reports you made:",
-    category: "technical",
-    options: [
-      { id: "37a", text: "I haven’t made data reports yet.", value: 'data_reports="No data reports created"' },
-      { id: "37b", text: "I made simple reports with guidance.", value: 'data_reports="Made simple reports with guidance"' },
-      { id: "37c", text: "I made small reports independently.", value: 'data_reports="Made small reports independently"' },
-      { id: "37d", text: "I completed moderate data projects and reports.", value: 'data_reports="Completed moderate data projects/reports"' },
-      { id: "37e", text: "I created advanced reports and analysis independently.", value: 'data_reports="Created advanced reports and analyses independently"' },
-    ],
-  },
-  {
-    id: 38,
-    text: "Configuring networks, servers, devices:",
-    category: "technical",
-    options: [
-      { id: "38a", text: "I know the basic steps conceptually but haven’t configured devices.", value: 'config_networks="Knows basics conceptually; no config experience"' },
-      { id: "38b", text: "I assisted setups under guidance.", value: 'config_networks="Assisted setups under guidance"' },
-      { id: "38c", text: "I configured basic setups independently.", value: 'config_networks="Configured basic setups independently"' },
-      { id: "38d", text: "I configured moderate setups successfully.", value: 'config_networks="Configured moderate setups successfully"' },
-      { id: "38e", text: "I configured complex networks/servers/devices independently.", value: 'config_networks="Configured complex networks/servers/devices independently"' },
-    ],
-  },
-  {
-    id: 39,
-    text: "Contributions to school or open-source projects:",
-    category: "technical",
-    options: [
-      { id: "39a", text: "I haven’t contributed to projects yet.", value: 'contributions="No contributions yet"' },
-      { id: "39b", text: "I made small contributions with help.", value: 'contributions="Made small contributions with guidance"' },
-      { id: "39c", text: "I contributed moderate features independently.", value: 'contributions="Contributed moderate features independently"' },
-      { id: "39d", text: "I led contributions on multiple projects.", value: 'contributions="Led contributions on multiple projects"' },
-      { id: "39e", text: "I consistently lead and deliver major project contributions.", value: 'contributions="Leads and delivers major project contributions"' },
-    ],
-  },
-  {
-    id: 40,
-    text: "Automating tasks / workflows you implemented:",
-    category: "technical",
-    options: [
-      { id: "40a", text: "I haven’t automated tasks before.", value: 'automation="No automation experience"' },
-      { id: "40b", text: "I automated tiny tasks with guidance.", value: 'automation="Automated tiny tasks with guidance"' },
-      { id: "40c", text: "I automated small tasks independently.", value: 'automation="Automated small tasks independently"' },
-      { id: "40d", text: "I automated moderate workflows successfully.", value: 'automation="Automated moderate workflows successfully"' },
-      { id: "40e", text: "I designed and automated complex workflows independently.", value: 'automation="Designed and automated complex workflows independently"' },
-    ],
-  },
-  {
-    id: 41,
-    text: "QA / bug testing experience:",
-    category: "technical",
-    options: [
-      { id: "41a", text: "I haven’t done testing work before.", value: 'qa_experience="No QA/testing experience"' },
-      { id: "41b", text: "I performed small testing tasks with guidance.", value: 'qa_experience="Performed small testing tasks with guidance"' },
-      { id: "41c", text: "I tested small projects independently.", value: 'qa_experience="Tested small projects independently"' },
-      { id: "41d", text: "I managed QA for moderate projects.", value: 'qa_experience="Managed QA for moderate projects"' },
-      { id: "41e", text: "I led QA and testing for multiple projects.", value: 'qa_experience="Led QA/testing for multiple projects"' },
-    ],
-  },
-  {
-    id: 42,
-    text: "Practice with coding exercises & challenges:",
-    category: "technical",
-    options: [
-      { id: "42a", text: "I haven’t tried coding exercises yet.", value: 'coding_practice="No coding practice"' },
-      { id: "42b", text: "I completed small exercises with help.", value: 'coding_practice="Completed small exercises with guidance"' },
-      { id: "42c", text: "I finished simple exercises independently.", value: 'coding_practice="Finished simple exercises independently"' },
-      { id: "42d", text: "I regularly complete moderate challenges.", value: 'coding_practice="Regularly completes moderate coding challenges"' },
-      { id: "42e", text: "I consistently complete advanced coding challenges.", value: 'coding_practice="Consistently completes advanced coding challenges"' },
-    ],
-  },
-  {
-    id: 43,
-    text: "Online learning platforms you used (actual usage):",
-    category: "technical",
-    options: [
-      { id: "43a", text: "I browsed platforms but haven’t finished any courses.", value: 'online_platforms="Browsed platforms; no course completion"' },
-      { id: "43b", text: "I completed short lessons with guidance.", value: 'online_platforms="Completed short lessons with guidance"' },
-      { id: "43c", text: "I finished some courses independently.", value: 'online_platforms="Finished some courses independently"' },
-      { id: "43d", text: "I completed several courses and applied skills.", value: 'online_platforms="Completed several courses and applied skills"' },
-      { id: "43e", text: "I extensively used platforms and built projects from them.", value: 'online_platforms="Extensively used platforms and built projects"' },
-    ],
-  },
-  {
-    id: 44,
-    text: "Clear 2–3 year IT career plan (what you actually have):",
-    category: "personality",
-    options: [
-      { id: "44a", text: "I don’t have a 2–3 year plan yet; I’m still exploring.", value: 'plan_2_3yrs="No 2–3 year plan; exploring"' },
-      { id: "44b", text: "I have vague ideas based on brief exposure.", value: 'plan_2_3yrs="Vague ideas from limited exposure"' },
-      { id: "44c", text: "I have some concrete steps from recent projects/learning.", value: 'plan_2_3yrs="Some concrete steps from recent projects/learning"' },
-      { id: "44d", text: "I have clear goals and an action checklist I follow.", value: 'plan_2_3yrs="Clear goals and an action checklist"' },
-      { id: "44e", text: "I have a detailed plan and actively track progress with projects.", value: 'plan_2_3yrs="Detailed plan; actively tracks progress via projects"' },
-    ],
-  },
-  {
-    id: 45,
-    text: "Expected outcome after following a growth plan (what you expect to achieve):",
-    category: "personality",
-    options: [
-      { id: "45a", text: "I expect to better understand IT roles but don’t have a concrete outcome yet.", value: 'expected_outcome="Better understanding of IT roles; no concrete outcome yet"' },
-      { id: "45b", text: "I expect to complete small projects and gain beginner work tasks.", value: 'expected_outcome="Complete small projects; obtain beginner tasks"' },
-      { id: "45c", text: "I expect to build a portfolio of small projects and get entry roles.", value: 'expected_outcome="Build portfolio; pursue entry-level roles"' },
-      { id: "45d", text: "I expect to be job-ready for mid-entry roles and freelance work.", value: 'expected_outcome="Job-ready for mid-entry roles and freelance work"' },
-      { id: "45e", text: "I expect to be fully employable, with portfolio and repeatable project results.", value: 'expected_outcome="Fully employable; portfolio and repeatable projects"' },
-    ],
-  },
+    text: "I feel capable of handling a job that requires continuous learning and skill upgrades.",
+    category: "self_efficacy",
+    options: createLikertOptions('agreement', 'SelfEfficacy_Adaptability', 37)
+  }
 ];

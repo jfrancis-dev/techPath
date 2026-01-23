@@ -1,39 +1,32 @@
-
-import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { QUESTIONS, REALISTIC_REASONS, YEAR_LEVELS } from '../data/questions';
+import React, { useState, useEffect, useCallback } from 'react';
+import { useNavigate, Link } from 'react-router-dom';
+import { QUESTIONS, YEAR_LEVELS } from '../data/questions';
 import type { Answer, UserProfile } from '../types';
+import { motion, AnimatePresence } from 'framer-motion';
+import { api } from '../services/api';
 
 const Assessment: React.FC = () => {
-  const [step, setStep] = useState<'profile' | 'questions'>('profile');
-  const [profile, setProfile] = useState<UserProfile>({
-    name: '',
-    yearLevel: '',
-    motivation: ''
-  });
-
-  const [motivationDropdown, setMotivationDropdown] = useState('');
+  const [step, setStep] = useState<'profile' | 'questions' | 'submitting'>('profile');
+  const [profile, setProfile] = useState<UserProfile>({ name: '', yearLevel: '' });
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [answers, setAnswers] = useState<Answer[]>([]);
-  // Animation key to force re-render for fade effect
-  const [animKey, setAnimKey] = useState(0); 
   const navigate = useNavigate();
 
   const currentQuestion = QUESTIONS[currentQuestionIndex];
-  
   const progress = ((currentQuestionIndex + 1) / QUESTIONS.length) * 100;
-  const currentAnswer = answers.find(a => a.questionId === currentQuestion.id);
+  const currentAnswer = answers.find(a => a.questionId === currentQuestion?.id);
   const selectedOptionValue = currentAnswer?.selectedOptionValue;
 
   const handleProfileSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (profile.name && profile.yearLevel && profile.motivation) {
+    if (profile.name && profile.yearLevel) {
       setStep('questions');
       window.scrollTo(0, 0);
     }
   };
 
-  const handleOptionSelect = (optionId: string, optionText: string, optionValue: string) => {
+  const handleOptionSelect = useCallback((optionId: string, optionText: string, optionValue: string) => {
+    if (!currentQuestion) return;
     const newAnswer: Answer = {
       questionId: currentQuestion.id,
       questionText: currentQuestion.text,
@@ -51,237 +44,153 @@ const Assessment: React.FC = () => {
         return [...prevAnswers, newAnswer];
       }
     });
-  };
+  }, [currentQuestion]);
 
-  const handleNext = () => {
-    if (currentQuestionIndex < QUESTIONS.length - 1) {
-      setCurrentQuestionIndex(prev => prev + 1);
-      setAnimKey(prev => prev + 1);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    } else {
-      navigate('/results', { state: { answers: answers, profile: profile } });
+  const handleFinish = async () => {
+    setStep('submitting');
+    try {
+      // Submit assessment to Spring Boot backend
+      const { sessionId } = await api.submitAssessment({ profile, answers });
+
+      // Optional: Keep local history for "History" page
+      const history = JSON.parse(localStorage.getItem('techpath_history') || '[]');
+      if (!history.includes(sessionId)) {
+        history.push(sessionId);
+        localStorage.setItem('techpath_history', JSON.stringify(history));
+      }
+
+      // Navigate to results page using backend sessionId
+      navigate(`/results/${sessionId}`);
+    } catch (error: any) {
+      console.error("Submission failed", error);
+      alert("Failed to submit assessment. Please check your internet connection or backend service.");
+      setStep('questions');
     }
   };
 
-  const handlePrevious = () => {
+  const handleNext = useCallback(() => {
+    if (selectedOptionValue) {
+      if (currentQuestionIndex < QUESTIONS.length - 1) {
+        setCurrentQuestionIndex(prev => prev + 1);
+      } else {
+        handleFinish();
+      }
+    }
+  }, [currentQuestionIndex, selectedOptionValue]);
+
+  const handlePrevious = useCallback(() => {
     if (currentQuestionIndex > 0) {
       setCurrentQuestionIndex(prev => prev - 1);
-      setAnimKey(prev => prev + 1);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
     } else {
       setStep('profile');
     }
-  };
+  }, [currentQuestionIndex]);
+
+  // Keyboard navigation
+  useEffect(() => {
+    if (step !== 'questions' || !currentQuestion) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      const num = parseInt(e.key);
+      if (!isNaN(num) && num >= 1 && num <= currentQuestion.options.length) {
+        const option = currentQuestion.options[num - 1];
+        handleOptionSelect(option.id, option.text, option.value);
+      }
+      if (e.key === 'Enter') handleNext();
+      if (e.key === 'ArrowRight') handleNext();
+      if (e.key === 'ArrowLeft') handlePrevious();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [step, currentQuestion, handleOptionSelect, handleNext, handlePrevious]);
+
+  // ------------------ UI Rendering ------------------
+
+  if (step === 'submitting') {
+    return (
+      <div className="min-h-screen flex flex-col items-center justify-center px-4 bg-tech-bg bg-grid-pattern">
+        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-center">
+          <div className="w-16 h-16 border-4 border-slate-200 border-t-tech-accent rounded-full animate-spin mb-8 mx-auto"></div>
+          <h2 className="text-xl font-bold text-slate-900 font-mono uppercase tracking-widest mb-2">Finalizing Report</h2>
+          <p className="text-slate-500 font-mono text-xs uppercase tracking-widest">ANALYZING RESPONSES VIA BACKEND AI...</p>
+        </motion.div>
+      </div>
+    );
+  }
 
   if (step === 'profile') {
     return (
       <div className="min-h-screen flex flex-col justify-center py-12 sm:px-6 lg:px-8 bg-grid-pattern">
-        <div className="sm:mx-auto sm:w-full sm:max-w-md animate-fade-in-up">
-           <div className="text-center">
-             <span className="text-tech-primary font-mono text-xs tracking-[0.2em] uppercase mb-3 block font-bold">System Initialization</span>
-             <h2 className="text-3xl font-extrabold text-slate-900 font-mono tracking-tight">
-              Create Student Profile
-            </h2>
-            <p className="mt-2 text-sm text-slate-500">
-              Input variables to configure your career analysis.
-            </p>
-           </div>
-        </div>
+        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="sm:mx-auto sm:w-full sm:max-w-md">
+          <div className="text-center">
+            <div className="inline-block px-3 py-1 mb-4 text-[10px] font-mono font-bold tracking-widest text-slate-500 uppercase bg-slate-100 border border-slate-200">Nice to meet you</div>
+            <h2 className="text-3xl font-extrabold text-slate-900 font-mono uppercase">Before we start...</h2>
+            <p className="mt-2 text-sm text-slate-500 font-mono italic">Tell us a bit about where you are in your journey.</p>
+          </div>
+        </motion.div>
 
-        <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md animate-fade-in-up" style={{ animationDelay: '0.1s' }}>
-          <div className="bg-white py-8 px-4 shadow-xl rounded-xl sm:px-10 relative overflow-hidden border border-slate-200">
-             <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-tech-primary via-tech-secondary to-tech-primary"></div>
-            
+        <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
+          <div className="bg-white py-8 px-8 shadow-xl border border-slate-200">
             <form className="space-y-6" onSubmit={handleProfileSubmit}>
               <div>
-                <label htmlFor="name" className="block text-xs font-bold text-slate-500 font-mono uppercase tracking-wider mb-2">
-                  Full_Name
-                </label>
-                <input
-                  id="name"
-                  name="name"
-                  type="text"
-                  required
-                  value={profile.name}
-                  onChange={(e) => setProfile({ ...profile, name: e.target.value })}
-                  className="appearance-none block w-full px-4 py-3 border border-slate-300 rounded-lg shadow-sm placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-tech-primary focus:border-transparent bg-slate-50 text-slate-900 sm:text-sm font-mono transition-all"
-                  placeholder="e.g. Juan Dela Cruz"
-                />
+                <label htmlFor="name" className="block text-xs font-bold text-slate-900 font-mono uppercase tracking-widest mb-3">What's your name?</label>
+                <input id="name" type="text" required value={profile.name} onChange={(e) => setProfile({ ...profile, name: e.target.value })} className="appearance-none block w-full px-4 py-3 border border-slate-200 bg-slate-50 text-slate-900 text-sm font-mono focus:outline-none focus:ring-1 focus:ring-tech-primary" placeholder="Juan Dela Cruz" />
               </div>
-
               <div>
-                <label htmlFor="yearLevel" className="block text-xs font-bold text-slate-500 font-mono uppercase tracking-wider mb-2">
-                   Current_Level
-                </label>
-                <div className="relative">
-                  <select
-                    id="yearLevel"
-                    name="yearLevel"
-                    required
-                    value={profile.yearLevel}
-                    onChange={(e) => setProfile({ ...profile, yearLevel: e.target.value })}
-                    className="block w-full px-4 py-3 border border-slate-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-tech-primary focus:border-transparent sm:text-sm bg-slate-50 text-slate-900 font-mono appearance-none transition-all"
-                  >
-                    <option value="" className="text-slate-400">Select status...</option>
-                    {YEAR_LEVELS.map((year) => (
-                      <option key={year} value={year}>{year}</option>
-                    ))}
-                  </select>
-                  <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-slate-500">
-                    <i className="fa-solid fa-chevron-down text-sm"></i>
-                  </div>
-                </div>
+                <label htmlFor="yearLevel" className="block text-xs font-bold text-slate-900 font-mono uppercase tracking-widest mb-3">Where are you now?</label>
+                <select id="yearLevel" required value={profile.yearLevel} onChange={(e) => setProfile({ ...profile, yearLevel: e.target.value })} className="block w-full px-4 py-3 border border-slate-300 text-sm bg-slate-50 text-slate-900 font-mono focus:outline-none">
+                  <option value="">Select your current status...</option>
+                  {YEAR_LEVELS.map((year) => <option key={year} value={year}>{year}</option>)}
+                </select>
               </div>
-
-              <div>
-                <label htmlFor="motivation" className="block text-xs font-bold text-slate-500 font-mono uppercase tracking-wider mb-2">
-                   Motivation_Source
-                </label>
-                <div className="relative">
-                  <select
-                    id="motivation"
-                    name="motivation"
-                    required
-                    value={motivationDropdown}
-                    onChange={(e) => {
-                        const val = e.target.value;
-                        setMotivationDropdown(val);
-                        if (val === 'Others') {
-                            setProfile({ ...profile, motivation: '' });
-                        } else {
-                            setProfile({ ...profile, motivation: val });
-                        }
-                    }}
-                    className="block w-full px-4 py-3 border border-slate-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-tech-primary focus:border-transparent sm:text-sm bg-slate-50 text-slate-900 font-mono appearance-none transition-all"
-                  >
-                    <option value="" className="text-slate-400">Why IT? (Be Honest)</option>
-                    {REALISTIC_REASONS.map((reason, idx) => (
-                      <option key={idx} value={reason}>{reason}</option>
-                    ))}
-                  </select>
-                   <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-slate-500">
-                    <i className="fa-solid fa-chevron-down text-sm"></i>
-                  </div>
-                </div>
-
-                {motivationDropdown === 'Others' && (
-                  <div className="mt-3 animate-fade-in-up">
-                    <label htmlFor="customMotivation" className="block text-xs font-bold text-tech-primary mb-1 font-mono">
-                      // Specify Reason:
-                    </label>
-                    <input
-                      id="customMotivation"
-                      type="text"
-                      required
-                      value={profile.motivation}
-                      onChange={(e) => setProfile({ ...profile, motivation: e.target.value })}
-                      className="appearance-none block w-full px-4 py-3 border border-slate-300 rounded-lg shadow-sm placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-tech-primary bg-slate-50 text-slate-900 sm:text-sm font-mono"
-                      placeholder="..."
-                    />
-                  </div>
-                )}
-              </div>
-
-              <div className="pt-2">
-                <button
-                  type="submit"
-                  className="w-full flex justify-center py-4 px-4 border border-transparent rounded-lg shadow-lg text-sm font-bold font-mono text-white bg-slate-900 hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-slate-900 transition-all hover:shadow-xl transform hover:-translate-y-0.5"
-                >
-                  INITIALIZE_ASSESSMENT
-                </button>
+              <div className="pt-4">
+                <button type="submit" className="w-full btn-tech-primary py-4 text-xs">Let's Go!</button>
               </div>
             </form>
           </div>
-        </div>
+        </motion.div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen flex flex-col py-12 sm:px-6 lg:px-8 bg-grid-pattern">
-      
+    <div className="min-h-screen flex flex-col py-8 sm:px-6 lg:px-8 bg-grid-pattern">
       <div className="sm:mx-auto sm:w-full sm:max-w-3xl">
-        {/* Header */}
         <div className="flex items-center justify-between mb-8 px-2">
-           <div>
-             <h2 className="text-2xl font-bold text-slate-900 font-mono tracking-tight">System Analysis</h2>
-             <span className="text-sm text-slate-500 font-mono">Packet {currentQuestionIndex + 1} of {QUESTIONS.length}</span>
-           </div>
-           <div className="text-right">
-              <span className="text-xs font-mono text-tech-primary uppercase tracking-widest font-bold bg-white px-3 py-1 rounded border border-slate-200 shadow-sm">
-                Processing...
-              </span>
-           </div>
-        </div>
-
-        {/* Progress Bar */}
-        <div className="w-full bg-slate-200 rounded-full h-1.5 mb-8 overflow-hidden">
-          <div 
-            className="bg-tech-primary h-full rounded-full transition-all duration-500 ease-out" 
-            style={{ width: `${progress}%` }}
-          ></div>
-        </div>
-
-        {/* Question Card */}
-        <div key={animKey} className="bg-white py-8 px-6 shadow-xl rounded-2xl sm:px-10 animate-fade-in-up border border-slate-200">
-          <div className="mb-8">
-            <span className="inline-flex items-center px-2.5 py-0.5 rounded text-xs font-bold bg-slate-100 text-slate-600 uppercase tracking-wide font-mono border border-slate-200 mb-4">
-              {currentQuestion.category}
-            </span>
-            <h3 className="text-2xl sm:text-3xl font-bold text-slate-900 font-mono leading-tight">
-              {currentQuestion.text}
-            </h3>
+          <div>
+            <h2 className="text-xl font-bold text-slate-900 font-mono uppercase tracking-tight">Your Discovery</h2>
+            <span className="text-xs text-slate-500 font-mono">Step {currentQuestionIndex + 1} of {QUESTIONS.length}</span>
           </div>
+        </div>
 
-          <div className="space-y-3">
-            {currentQuestion.options.map((option) => {
-              const isSelected = selectedOptionValue === option.value;
-              return (
-                <button
-                  key={option.id}
-                  onClick={() => handleOptionSelect(option.id, option.text, option.value)}
-                  className={`w-full text-left p-5 border rounded-xl transition-all duration-200 group relative shadow-sm
-                    ${isSelected 
-                      ? 'border-tech-primary bg-blue-50 ring-1 ring-tech-primary transform scale-[1.01]' 
-                      : 'border-slate-200 bg-white hover:border-slate-400 hover:bg-slate-50'
-                    }`}
-                >
-                  <div className="flex items-start">
-                    <div className={`flex-shrink-0 h-5 w-5 rounded-full border flex items-center justify-center mt-1 mr-4 transition-all
-                        ${isSelected ? 'border-tech-primary bg-tech-primary' : 'border-slate-300 bg-transparent group-hover:border-slate-400'}
-                    `}>
-                      {isSelected && <div className="h-2 w-2 rounded-full bg-white" />}
-                    </div>
-                    <span className={`text-base font-medium font-sans leading-relaxed ${isSelected ? 'text-slate-900 font-bold' : 'text-slate-600 group-hover:text-slate-900'}`}>
-                      {option.text}
-                    </span>
-                  </div>
+        <div className="w-full bg-slate-200 h-1 mb-10 overflow-hidden">
+          <motion.div className="bg-tech-primary h-full" initial={{ width: 0 }} animate={{ width: `${progress}%` }}></motion.div>
+        </div>
+
+        <div className="min-h-[500px]">
+          <AnimatePresence mode="wait">
+            <motion.div key={currentQuestionIndex} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} transition={{ duration: 0.2 }} className="bg-white py-10 px-6 shadow-xl border border-slate-200 relative">
+              <div className="mb-10 text-center sm:text-left">
+                <span className="inline-block px-2 py-1 mb-4 text-[10px] font-bold bg-slate-100 text-slate-500 uppercase font-mono border border-slate-200">Thinking About: {currentQuestion?.category.replace('_', ' ')}</span>
+                <h3 className="text-2xl sm:text-3xl font-bold text-slate-900 font-sans leading-tight">{currentQuestion?.text}</h3>
+              </div>
+              <div className="space-y-3">
+                {currentQuestion?.options.map((option) => {
+                  const isSelected = selectedOptionValue === option.value;
+                  return (
+                    <button key={option.id} onClick={() => handleOptionSelect(option.id, option.text, option.value)} className={`w-full text-left p-4 sm:p-5 border transition-all duration-200 group relative outline-none ${isSelected ? 'border-slate-900 bg-slate-900 text-white shadow-lg' : 'border-slate-200 bg-white hover:border-slate-400 text-slate-600'}`}>
+                      <span className={`text-sm font-mono font-bold uppercase tracking-wide ${isSelected ? 'text-white' : 'text-slate-600 group-hover:text-slate-900'}`}>{option.text}</span>
+                    </button>
+                  );
+                })}
+              </div>
+              <div className="mt-12 pt-8 border-t border-slate-100 flex justify-between items-center">
+                <button onClick={handlePrevious} className="px-6 py-3 text-slate-400 font-mono text-xs uppercase hover:text-slate-900 transition-colors font-bold">Back</button>
+                <button onClick={handleNext} disabled={!selectedOptionValue} className={`px-8 py-3 text-xs font-bold font-mono transition-all uppercase tracking-widest border ${selectedOptionValue ? 'bg-tech-accent text-white border-tech-accent' : 'bg-slate-50 text-slate-300 border-slate-200 cursor-not-allowed'}`}>
+                  {currentQuestionIndex === QUESTIONS.length - 1 ? 'Find My Path' : 'Continue'}
                 </button>
-              );
-            })}
-          </div>
-
-          {/* Navigation Buttons */}
-          <div className="mt-10 pt-6 border-t border-slate-100 flex justify-between items-center">
-            <button
-              onClick={handlePrevious}
-              className="px-6 py-2.5 rounded-lg text-slate-500 font-mono text-sm hover:text-slate-900 hover:bg-slate-100 transition-colors"
-            >
-              Back
-            </button>
-            
-            <button
-              onClick={handleNext}
-              disabled={!selectedOptionValue}
-              className={`px-8 py-3 rounded-lg text-sm font-bold font-mono transition-all uppercase tracking-wider
-                ${selectedOptionValue 
-                  ? 'bg-slate-900 text-white hover:bg-slate-800 shadow-lg hover:-translate-y-0.5' 
-                  : 'bg-slate-100 text-slate-400 cursor-not-allowed border border-slate-200'
-                }`}
-            >
-              {currentQuestionIndex === QUESTIONS.length - 1 ? 'Finish Analysis' : 'Next Step'}
-            </button>
-          </div>
+              </div>
+            </motion.div>
+          </AnimatePresence>
         </div>
       </div>
     </div>

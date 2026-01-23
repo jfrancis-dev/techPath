@@ -2,27 +2,26 @@
 export interface Option {
   id: string;
   text: string;
-  value: string; // The specific trait or keyword associated with this answer
+  value: string;
 }
 
 export interface Question {
   id: number;
   text: string;
-  category: 'personality' | 'technical' | 'workstyle';
+  category: 'personality' | 'technical' | 'workstyle' | 'interest' | 'values' | 'environment' | 'self_efficacy';
   options: Option[];
 }
 
-export interface Answer {
+export type Answer = {
   questionId: number;
   questionText: string;
   selectedOptionText: string;
   selectedOptionValue: string;
-}
+};
 
 export interface UserProfile {
   name: string;
   yearLevel: string;
-  motivation: string; // The "Realistic Reason"
 }
 
 export interface CareerRecommendation {
@@ -30,7 +29,8 @@ export interface CareerRecommendation {
   matchPercentage: number;
   description: string;
   reasoning: string;
-  avgSalary: string; // e.g., "₱25k - ₱40k (Entry Level)"
+  avgSalaryMetro: string;
+  avgSalaryProvince: string;
   difficulty: 'Low' | 'Medium' | 'High';
   skillsNeeded: string[];
 }
@@ -48,9 +48,21 @@ export interface AnalysisResult {
   };
 }
 
+export interface AssessmentPayload {
+  profile: UserProfile;
+  answers: Answer[];
+}
+
+export interface AssessmentSession {
+  id: string;
+  createdAt: string;
+  payload: AssessmentPayload;
+  result: AnalysisResult | null;
+}
+
 export interface SalaryRange {
-  metro: string;    // e.g. "₱25k - ₱35k"
-  province: string; // e.g. "₱18k - ₱25k"
+  metro: string;
+  province: string;
 }
 
 export interface CareerDetail {
@@ -69,7 +81,7 @@ export interface CareerDetail {
   responsibilities: string[];
   futurePaths: string[];
   adjacentPaths: string[];
-  relatedPathId: string; // ID of another career in the list
+  relatedPathId: string;
   image: string;
 }
 
@@ -80,6 +92,45 @@ export interface Resource {
   description: string;
   url: string;
   type: ResourceType;
-  platform: string; // e.g., "YouTube", "Coursera", "Official Docs"
-  careerId: string; // Maps to CareerDetail.id
+  platform: string;
+  careerId: string;
+}
+
+export interface CourseTopic {
+  id: string;
+  name: string;
+  summary: string;
+  fullContent?: string;
+  diagramType?: 'box' | 'flow' | 'hierarchy' | 'image';
+  diagramUrl?: string;
+  codeExamples?: {
+    title: string;
+    code: string;
+    explanation: string;
+  }[];
+}
+
+export interface CourseTerm {
+  word: string;
+  definition: string;
+}
+
+export interface CourseModule {
+  id: string;
+  week: number;
+  title: string;
+  description: string;
+  topics: CourseTopic[];
+  mentorPrompt: string;
+  phase?: string;
+  terms?: CourseTerm[];
+}
+
+export interface Course {
+  id: string;
+  title: string;
+  category: string;
+  difficulty: 'Low' | 'Medium' | 'High';
+  description: string;
+  modules: CourseModule[];
 }

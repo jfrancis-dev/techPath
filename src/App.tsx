@@ -8,6 +8,8 @@ import About from './pages/About';
 import Careers from './pages/Careers';
 import CareerDetail from './pages/CareerDetail.tsx';
 import Resources from './pages/Resources';
+import Assessment from './pages/Assessment';
+import Results from './pages/Results';
 
 const App: React.FC = () => {
   return (
@@ -20,8 +22,8 @@ const App: React.FC = () => {
             <Route path="/about" element={<About />} />
             <Route path="/careers" element={<Careers />} />
             <Route path="/careers/:careerId" element={<CareerDetail />} />
-           
-    
+            <Route path="/assessment" element={<Assessment />} />
+            <Route path="/results/:id" element={<Results />} />
             <Route path="/resources" element={<Resources />} />
           </Routes>
         </main>
