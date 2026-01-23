@@ -13,7 +13,7 @@ const Footer: React.FC = () => {
       
         </div>
         <div className="mt-8 border-t border-slate-100 pt-8 text-center text-xs text-white font-mono">
-          &copy; 2025 TechPath Philippines. All rights reserved.
+          &copy; 2026 TechPath Philippines. All rights reserved.
         </div>
       </div>
     </footer>
