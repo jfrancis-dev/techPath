@@ -70,8 +70,8 @@ const CareerDetail: React.FC = () => {
         </motion.div>
 
         {/* Salary Dashboard - Keep Light for Contrast/Readability of Data */}
-        <motion.div variants={item} className="tech-card p-8 mb-16 bg-white shadow-lg">
-            <div className="flex items-center mb-8 border-b border-slate-100 pb-4">
+        <motion.div variants={item} className="tech-card p-8 mb-8 bg-white shadow-lg">
+            <div className="flex items-center mb-3 border-b border-slate-100 pb-4">
                  <h2 className="text-xl font-bold text-slate-900 font-mono uppercase tracking-tight">Salary Guide</h2>
             </div>
             
@@ -102,7 +102,7 @@ const CareerDetail: React.FC = () => {
             </div>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 mb-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 mb-8">
             {/* Responsibilities */}
             <motion.div variants={item}>
                 <h2 className="text-2xl font-bold text-slate-900 mb-8 font-sans uppercase tracking-tight">Key Responsibilities</h2>
@@ -118,7 +118,7 @@ const CareerDetail: React.FC = () => {
 
              {/* Skills */}
              <motion.div variants={item}>
-                <h2 className="text-2xl font-bold text-slate-900 mb-8 font-sans uppercase tracking-tight">Required Skills</h2>
+                <h2 className="text-2xl font-bold text-slate-900 mb-4 font-sans uppercase tracking-tight">Required Skills</h2>
                 <div className="flex flex-wrap gap-2 mb-12">
                     {career.skills.map((skill) => (
                         <span key={skill} className="px-3 py-2 bg-white text-slate-700 border border-slate-300 text-xs font-mono font-bold uppercase tracking-wider hover:border-slate-900 hover:text-slate-900 transition-colors cursor-default shadow-sm">
@@ -145,8 +145,8 @@ const CareerDetail: React.FC = () => {
         </div>
 
         {/* Upgrade Paths - Dark Mode */}
-        <motion.div variants={item} className="mb-16">
-            <h2 className="text-2xl font-bold text-slate-900 mb-8 font-sans uppercase tracking-tight">Career Progression</h2>
+        <motion.div variants={item} className="mb-8">
+            <h2 className="text-2xl font-bold text-slate-900 mb-4 font-sans uppercase tracking-tight">Career Progression</h2>
             <div className="tech-card p-8 bg-tech-primary text-white border-slate-800 shadow-xl">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-12 relative">
                     {/* Vertical Line for desktop */}
@@ -167,7 +167,7 @@ const CareerDetail: React.FC = () => {
                     </div>
                     
                     <div>
-                        <div className="flex items-center mb-6">
+                        <div className="flex items-center mb-3">
                              <div className="w-8 h-8 bg-purple-600 flex items-center justify-center text-white font-bold text-sm mr-4 shadow-lg shadow-purple-900/50">L</div>
                              <h3 className="font-bold text-white font-mono text-sm uppercase tracking-wider">Switching Roles (Lateral)</h3>
                         </div>
@@ -185,7 +185,7 @@ const CareerDetail: React.FC = () => {
 
         {/* Related Path */}
         {relatedCareer && (
-             <motion.div variants={item} className="border-t border-slate-200 pt-12">
+             <motion.div variants={item} className="border-t border-slate-200 pt-8">
                 <h2 className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-6 font-mono">Related Career</h2>
                 <Link to={`/careers/${relatedCareer.id}`} className="block group">
                     <div className="tech-card p-8 group-hover:bg-slate-50 transition-colors bg-white">

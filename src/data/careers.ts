@@ -8,7 +8,7 @@ export const CAREERS: CareerDetail[] = [
     description: "The first line of defense for computer systems. You solve hardware and software issues for employees or clients.",
     skills: ["Troubleshooting", "Windows/MacOS OS", "Active Directory", "Customer Service", "Office 365"],
     salary: {
-      entry: { metro: "₱20,000 - ₱30,000", province: "₱15,000 - ₱28,000" },
+      entry: { metro: "₱20,000 - ₱30,000", province: "₱15,000 - ₱25,000" },
       midLevel: "₱35,000 - ₱50,000",
       seniorLevel: "₱60,000 - ₱90,000"
     },
