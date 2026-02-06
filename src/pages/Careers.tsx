@@ -41,10 +41,7 @@ const containerVariants = {
   show: { opacity: 1, transition: { staggerChildren: 0.1 } },
 };
 
-const itemVariants = {
-  hidden: { opacity: 0, y: 30 },
-  show: { opacity: 1, y: 0 },
-};
+
 
 /* ----------------------------------
    Helpers
@@ -77,9 +74,14 @@ function Careers() {
   return (
     <div className="min-h-screen pb-16 bg-tech-bg bg-grid-pattern">
       {/* ================= HEADER ================= */}
-      <header className="relative bg-tech-primary pt-16 pb-24 px-4 border-b border-slate-800 shadow-lg mb-[-3rem]">
+      <header className="relative bg-tech-primary py-16 px-4 border-b border-slate-800 shadow-lg mb-[-3rem]">
         <div className="absolute inset-0 bg-grid-pattern opacity-10 pointer-events-none" />
         <div className="relative z-10 max-w-7xl mx-auto text-center">
+            <motion.div 
+                                    initial={{ opacity: 0, y: -20 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    transition={{ duration: 0.6 }}
+                                >
           <span className="inline-block px-3 py-1 mb-6 text-xs font-mono font-bold uppercase tracking-wider text-tech-accent bg-slate-800 border border-slate-700 rounded-full">
             Career Library
           </span>
@@ -92,11 +94,18 @@ function Careers() {
             Detailed information on core IT roles in the Philippines, including
             responsibilities, skills, and starting salaries.
           </p>
+          </motion.div>
         </div>
       </header>
 
       <main className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4">
        <div className="flex justify-center mb-12">
+           <motion.div
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ delay: 0.2 }}
+               
+                >
   <div className="relative w-full max-w-xs shadow-lg">
     <select
       value={sortOption}
@@ -116,6 +125,7 @@ function Careers() {
       <i className="fa-solid fa-chevron-down text-xs" />
     </div>
   </div>
+  </motion.div>
 </div>
 
 

@@ -89,6 +89,11 @@ const Resources: React.FC = () => {
       <div className="bg-tech-primary py-16 px-4 sm:px-6 lg:px-8 border-b border-slate-800 mb-12 shadow-md relative overflow-hidden">
         <div className="absolute inset-0 bg-grid-pattern opacity-5 pointer-events-none" />
         <div className="max-w-7xl mx-auto text-center relative z-10">
+                <motion.div 
+                          initial={{ opacity: 0, y: -20 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{ duration: 0.6 }}
+                      >
           <div className="inline-block px-3 py-1 mb-6 text-xs font-mono font-bold tracking-wider text-tech-accent uppercase bg-slate-800 border border-slate-700 rounded-full">
             Learning Hub
           </div>
@@ -98,6 +103,7 @@ const Resources: React.FC = () => {
           <p className="text-lg text-slate-400 max-w-2xl mx-auto font-mono text-sm leading-relaxed">
             Curated, high-quality free resources to level up your skills.
           </p>
+            </motion.div>
         </div>
       </div>
 
