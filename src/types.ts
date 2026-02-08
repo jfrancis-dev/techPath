@@ -20,6 +20,7 @@ export type Answer = {
 };
 
 export interface UserProfile {
+  userId: number;
   name: string;
   yearLevel: string;
 }
