@@ -199,7 +199,50 @@ const About: React.FC = () => {
              </motion.div>
 
           </div>
+          
         </motion.div>
+<motion.div
+  variants={item}
+  className="tech-card p-8 bg-white shadow-xl border border-slate-200 relative overflow-hidden mt-16"
+  initial={{ opacity: 0, y: 20 }}
+  whileInView={{ opacity: 1, y: 0 }}
+  viewport={{ once: true }}
+>
+  <div className="flex items-center mb-6">
+    <span className="w-3 h-3 bg-tech-accent mr-3 rounded-full"></span>
+    <h2 className="text-xl font-bold text-slate-900 font-mono uppercase tracking-tight">
+      Contact Us
+    </h2>
+  </div>
+
+  <p className="text-slate-600 mb-6 font-sans text-sm leading-relaxed">
+    Have questions, suggestions, or want to collaborate? Reach out to us via email or connect on social media.
+  </p>
+
+  <div className="space-y-4">
+    <div className="flex items-center">
+      <i className="fa-solid fa-envelope text-tech-accent w-6"></i>
+      <a
+        href="mailto:johnfrancis.l.dev@gmail.com"
+        className="ml-3 text-slate-700 font-mono font-bold text-sm hover:text-tech-accent transition-colors"
+      >
+        johnfrancis.l.dev@gmail.com
+      </a>
+    </div>
+   
+    <div className="flex items-center">
+      <i className="fa-brands fa-github text-tech-accent w-6"></i>
+      <a
+        href="https://github.com/BrokeIslander"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="ml-3 text-slate-700 font-mono font-bold text-sm hover:text-tech-accent transition-colors"
+      >
+        github.com/BrokeIslander
+      </a>
+    </div>
+  </div>
+</motion.div>
 
       </div>
     </div>

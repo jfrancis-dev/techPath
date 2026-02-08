@@ -1,19 +1,34 @@
-
 import React, { useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+// Verified relative path to ensure context resolution
+import { useAuth } from '../context/AuthContext';
 
 const Navbar: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const { user, isAuthenticated, logout } = useAuth();
   const location = useLocation();
+  const navigate = useNavigate();
 
   const isActive = (path: string) => location.pathname === path;
 
+  const handleLogout = () => {
+    logout();
+    navigate('/login');
+    setIsOpen(false);
+  };
+
+  // Define base public nav items
   const navItems = [
     { name: 'Home', path: '/' },
     { name: 'Careers', path: '/careers' },
     { name: 'Resources', path: '/resources' },
     { name: 'About', path: '/about' },
   ];
+
+  // Add History to nav if the user is authenticated
+  if (isAuthenticated) {
+    navItems.push({ name: 'History', path: '/history' });
+  }
 
   return (
     <nav className="bg-white/90 backdrop-blur-sm border-b border-slate-200 sticky top-0 z-50">
@@ -46,12 +61,28 @@ const Navbar: React.FC = () => {
             })}
           </div>
 
-          <div className="hidden sm:ml-6 sm:flex sm:items-center">
-            <Link to="/assessment">
-              <button className="btn-tech-primary px-5 py-2 text-sm shadow-sm">
-                Take Assessment
-              </button>
-            </Link>
+          <div className="hidden sm:ml-6 sm:flex sm:items-center space-x-4">
+            {isAuthenticated ? (
+              <>
+                <Link to="/assessment">
+                  <button className="btn-tech-primary px-5 py-2 text-sm shadow-sm">
+                    Take Assessment
+                  </button>
+                </Link>
+                <button 
+                  onClick={handleLogout}
+                  className="text-xs font-mono font-bold text-slate-500 uppercase hover:text-red-600 transition-colors"
+                >
+                  Logout
+                </button>
+              </>
+            ) : (
+              <Link to="/login">
+                <button className="btn-tech-outline bg-tech-secondary px-5 py-2 text-white">
+                  Login
+                </button>
+              </Link>
+            )}
           </div>
 
           <div className="-mr-2 flex items-center sm:hidden">
@@ -79,12 +110,28 @@ const Navbar: React.FC = () => {
               {item.name}
             </Link>
           ))}
-          <div className="pt-4 pb-4 px-3 border-t border-slate-100 mt-2">
-             <Link to="/assessment" onClick={() => setIsOpen(false)}>
-              <button className="w-full btn-tech-primary px-4 py-3 text-sm">
-                Take Assessment
-              </button>
-            </Link>
+          <div className="pt-4 pb-4 px-3 border-t border-slate-100 mt-2 space-y-2">
+             {isAuthenticated ? (
+               <>
+                <Link to="/assessment" onClick={() => setIsOpen(false)}>
+                  <button className="w-full btn-tech-primary px-4 py-3 text-sm mb-2">
+                    Take Assessment
+                  </button>
+                </Link>
+                <button 
+                  onClick={handleLogout}
+                  className="w-full py-3 text-xs font-bold font-mono text-slate-500 uppercase border border-slate-200"
+                >
+                  Logout ({user?.firstName})
+                </button>
+               </>
+             ) : (
+               <Link to="/login" onClick={() => setIsOpen(false)}>
+                <button className="w-full btn-tech-secondary px-4 py-3 text-sm border border-slate-200">
+                  Login
+                </button>
+              </Link>
+             )}
           </div>
         </div>
       </div>

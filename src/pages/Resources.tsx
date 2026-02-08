@@ -100,7 +100,7 @@ const Resources: React.FC = () => {
           <h1 className="text-4xl font-black text-white sm:text-5xl md:text-6xl font-sans tracking-tighter uppercase mb-6">
             Free Resources
           </h1>
-          <p className="text-lg text-slate-400 max-w-2xl mx-auto font-mono text-sm leading-relaxed">
+          <p className="text-slate-400 max-w-2xl mx-auto font-mono text-sm leading-relaxed">
             Curated, high-quality free resources to level up your skills.
           </p>
             </motion.div>

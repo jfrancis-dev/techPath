@@ -4,13 +4,14 @@ import { QUESTIONS, YEAR_LEVELS } from '../data/questions';
 import type { Answer, UserProfile } from '../types';
 import { motion, AnimatePresence } from 'framer-motion';
 import { api } from '../services/api';
+import { useAuth } from '../context/AuthContext';
 
 const Assessment: React.FC = () => {
   const navigate = useNavigate();
-
+  const { user } = useAuth();
   // ------------------ State ------------------
   const [step, setStep] = useState<'profile' | 'questions' | 'submitting'>('profile');
-  const [profile, setProfile] = useState<UserProfile>({ name: '', yearLevel: '' });
+  const [profile, setProfile] = useState<UserProfile>({ userId: 0 ,name: '', yearLevel: '' });
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [answers, setAnswers] = useState<Answer[]>([]);
 
@@ -18,7 +19,7 @@ const Assessment: React.FC = () => {
   const currentAnswer = answers.find(a => a.questionId === currentQuestion?.id);
   const selectedOptionValue = currentAnswer?.selectedOptionValue;
   const progress = ((currentQuestionIndex + 1) / QUESTIONS.length) * 100;
-
+  
   // ------------------ Handlers ------------------
   const handleProfileSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -27,6 +28,16 @@ const Assessment: React.FC = () => {
       window.scrollTo(0, 0);
     }
   };
+
+useEffect(() => {
+  if (user?.id) {
+    setProfile(prev => ({
+      ...prev,
+      userId: user.id,
+      name: user.firstName, // or `${user.firstName} ${user.lastName}`
+    }));
+  }
+}, [user]);
 
   const handleOptionSelect = useCallback(
     (optionText: string, optionValue: string) => {
@@ -144,14 +155,15 @@ const Assessment: React.FC = () => {
                 <label className="block text-xs font-bold text-slate-900 font-mono uppercase tracking-widest mb-3">
                   What's your name?
                 </label>
-                <input
+               <input
                   type="text"
                   required
                   value={profile.name}
-                  onChange={e => setProfile({ ...profile, name: e.target.value })}
+                  readOnly
                   className="appearance-none block w-full px-4 py-3 border border-slate-200 bg-slate-50 text-slate-900 text-sm font-mono focus:outline-none focus:ring-1 focus:ring-tech-primary"
                   placeholder="Juan Dela Cruz"
                 />
+
               </div>
 
               <div>
