@@ -2,88 +2,34 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 
-/**
- * FIXED IMPORTS: 
- * The relative paths have been adjusted to ensure they resolve correctly 
- * within the project structure for the API service and Auth context.
- */
 import { api } from '../services/api';
+import type { LatestAssessment } from '../services/api';
 import { useAuth } from '../context/AuthContext';
 
-/**
- * Interface representing the full Assessment entity from the backend.
- * This structure matches the JSON object provided in your latest update.
- */
-interface AssessmentEntry {
-  id: number; 
-  userId: number;
-  createdAt: string;
-  analysisResult: {
-    summary: string;
-    unfairAdvantage: { title: string; description: string };
-    roadblockAnalysis: { roadblock: string; potentialOutcome: string };
-    recommendations: Array<{
-      title: string;
-      matchPercentage: number;
-      description: string;
-      reasoning: string;
-      skillsNeeded: string[];
-      avgSalaryMetro: string;
-      avgSalaryProvince: string;
-      difficulty: string;
-    }>;
-  };
-}
-
-/**
- * History Component
- * Displays the user's latest career assessment result and profile overview.
- */
 const History: React.FC = () => {
-  const [assessment, setAssessment] = useState<AssessmentEntry | null>(null);
+  const [assessment, setAssessment] = useState<LatestAssessment | null>(null);
   const [isLoading, setIsLoading] = useState(true);
-  
-  // Access user details from AuthContext
+  const [error, setError] = useState('');
   const { user } = useAuth();
+  const userId = user?.id;
 
   useEffect(() => {
-    const fetchLatestHistory = async () => {
-      // Safety check for user session
-      if (!user?.id) {
-        setIsLoading(false);
-        return;
-      }
+    if (!userId) return;
+    const controller = new AbortController();
 
-      try {
-        /**
-         * STEP 1: Get the latest result metadata to find the specific ID.
-         * Call: GET /api/assessments/latest?userId={user.id}
-         */
-        const latestInfo = await api.getLatestResult(user.id);
-        
-        if (latestInfo && latestInfo.id) {
-          /**
-           * STEP 2: Use the extracted ID to fetch the detailed assessment.
-           * Call: GET /api/assessments/{id}
-           */
-          const detailedResult = await api.getResults(latestInfo.id.toString());
-          
-          // Combine or set the assessment data
-          // If getResults returns only the AnalysisResult, we wrap it with metadata from latestInfo
-          setAssessment({
-            ...latestInfo,
-            analysisResult: detailedResult
-          });
+    api.getLatestResult(controller.signal)
+      .then(setAssessment)
+      .catch((failure: unknown) => {
+        if (!controller.signal.aborted) {
+          setError(failure instanceof Error ? failure.message : 'Could not load your latest report.');
         }
-      } catch (err) {
-        console.error("Error fetching assessment history sequence:", err);
-      } finally {
-        setIsLoading(false);
-      }
-    };
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setIsLoading(false);
+      });
 
-    fetchLatestHistory();
-  }, [user]);
+    return () => controller.abort();
+  }, [userId]);
 
   if (isLoading) {
     return (
@@ -91,6 +37,10 @@ const History: React.FC = () => {
         <div className="w-12 h-12 border-4 border-slate-200 border-t-slate-900 rounded-full animate-spin"></div>
       </div>
     );
+  }
+
+  if (error) {
+    return <p role="alert" className="max-w-xl mx-auto py-16 px-4 text-red-700">{error}</p>;
   }
 
   // Derived values for the UI display
@@ -149,7 +99,7 @@ const History: React.FC = () => {
                       
                       <div className="flex items-center gap-4 mb-6">
                         <span className="text-sm font-mono font-bold text-slate-900">
-                          {topMatch.matchPercentage}% Compatibility
+                          {topMatch.matchPercentage}% estimated fit
                         </span>
                         {weapon && (
                           <>

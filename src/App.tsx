@@ -16,11 +16,12 @@ import Register from './pages/Register';
 
 // Private Pages
 import Assessment from './pages/Assessment';
-import Results from './pages/Results';
 import History from './pages/History';
 
 // Auth Context - Standardizing path to resolve errors
 import { AuthProvider, useAuth } from './context/AuthContext';
+
+const Results = React.lazy(() => import('./pages/Results'));
 
 /**
  * ProtectedRoute Component
@@ -77,7 +78,9 @@ const AppRoutes = () => {
             path="/results/:id" 
             element={
               <ProtectedRoute>
-                <Results />
+                <React.Suspense fallback={<p role="status" className="py-16 text-center">Loading report...</p>}>
+                  <Results />
+                </React.Suspense>
               </ProtectedRoute>
             } 
           />

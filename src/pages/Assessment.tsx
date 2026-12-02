@@ -1,7 +1,7 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { QUESTIONS, YEAR_LEVELS } from '../data/questions';
-import type { Answer, UserProfile } from '../types';
+import type { Answer } from '../types';
 import { motion, AnimatePresence } from 'framer-motion';
 import { api } from '../services/api';
 import { useAuth } from '../context/AuthContext';
@@ -11,63 +11,62 @@ const Assessment: React.FC = () => {
   const { user } = useAuth();
   // ------------------ State ------------------
   const [step, setStep] = useState<'profile' | 'questions' | 'submitting'>('profile');
-  const [profile, setProfile] = useState<UserProfile>({ userId: 0 ,name: '', yearLevel: '' });
+  const [yearLevel, setYearLevel] = useState('');
+  const [adultConfirmed, setAdultConfirmed] = useState(false);
+  const [submitError, setSubmitError] = useState('');
+  const submitting = useRef(false);
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [answers, setAnswers] = useState<Answer[]>([]);
 
   const currentQuestion = QUESTIONS[currentQuestionIndex];
   const currentAnswer = answers.find(a => a.questionId === currentQuestion?.id);
-  const selectedOptionValue = currentAnswer?.selectedOptionValue;
+  const selectedOptionId = currentAnswer?.optionId;
   const progress = ((currentQuestionIndex + 1) / QUESTIONS.length) * 100;
   
   // ------------------ Handlers ------------------
   const handleProfileSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (profile.name && profile.yearLevel) {
+    if (yearLevel && adultConfirmed) {
       setStep('questions');
       window.scrollTo(0, 0);
     }
   };
 
-useEffect(() => {
-  if (user?.id) {
-    setProfile(prev => ({
-      ...prev,
-      userId: user.id,
-      name: user.firstName, // or `${user.firstName} ${user.lastName}`
-    }));
-  }
-}, [user]);
+  const handleOptionSelect = useCallback((optionId: string) => {
+    if (!currentQuestion) return;
+    const answer = { questionId: currentQuestion.id, optionId };
+    setAnswers(previous => [
+      ...previous.filter(item => item.questionId !== answer.questionId),
+      answer,
+    ]);
+  }, [currentQuestion]);
 
-  const handleOptionSelect = useCallback(
-    (optionText: string, optionValue: string) => {
-      if (!currentQuestion) return;
+  const handleFinish = useCallback(async () => {
+    if (submitting.current) return;
+    submitting.current = true;
+    setSubmitError('');
+    setStep('submitting');
 
-      const newAnswer: Answer = {
-        questionId: currentQuestion.id,
-        questionText: currentQuestion.text,
-        selectedOptionText: optionText,
-        selectedOptionValue: optionValue
-      };
-
-      setAnswers(prev =>
-        prev.some(a => a.questionId === currentQuestion.id)
-          ? prev.map(a => (a.questionId === currentQuestion.id ? newAnswer : a))
-          : [...prev, newAnswer]
-      );
-    },
-    [currentQuestion]
-  );
+    try {
+      const { sessionId } = await api.submitAssessment({ yearLevel, adultConfirmed, answers });
+      navigate('/results/' + sessionId);
+    } catch (error) {
+      setSubmitError(error instanceof Error ? error.message : 'Could not submit your assessment. Please try again.');
+      setStep('questions');
+    } finally {
+      submitting.current = false;
+    }
+  }, [yearLevel, adultConfirmed, answers, navigate]);
 
   const handleNext = useCallback(() => {
-    if (!selectedOptionValue) return;
+    if (!selectedOptionId) return;
 
     if (currentQuestionIndex < QUESTIONS.length - 1) {
-      setCurrentQuestionIndex(prev => prev + 1);
+      setCurrentQuestionIndex(previous => previous + 1);
     } else {
-      handleFinish();
+      void handleFinish();
     }
-  }, [currentQuestionIndex, selectedOptionValue]);
+  }, [currentQuestionIndex, selectedOptionId, handleFinish]);
 
   const handlePrevious = useCallback(() => {
     if (currentQuestionIndex > 0) {
@@ -77,38 +76,19 @@ useEffect(() => {
     }
   }, [currentQuestionIndex]);
 
-  const handleFinish = async () => {
-    setStep('submitting');
-    try {
-      const { sessionId } = await api.submitAssessment({ profile, answers });
-
-      // Store in local history
-      const history = JSON.parse(localStorage.getItem('techpath_history') || '[]');
-      if (!history.includes(sessionId)) {
-        history.push(sessionId);
-        localStorage.setItem('techpath_history', JSON.stringify(history));
-      }
-
-      navigate(`/results/${sessionId}`);
-    } catch (error: any) {
-      console.error('Submission failed', error);
-      alert('Failed to submit assessment. Check your connection or backend.');
-      setStep('questions');
-    }
-  };
-
   // ------------------ Keyboard Navigation ------------------
   useEffect(() => {
     if (step !== 'questions' || !currentQuestion) return;
 
     const handleKeyDown = (e: KeyboardEvent) => {
-      const num = parseInt(e.key);
+      if (e.repeat) return;
+      const num = Number.parseInt(e.key, 10);
       if (!isNaN(num) && num >= 1 && num <= currentQuestion.options.length) {
         const option = currentQuestion.options[num - 1];
-        handleOptionSelect(option.text, option.value);
+        handleOptionSelect(option.id);
       }
 
-      if (e.key === 'Enter' || e.key === 'ArrowRight') handleNext();
+      if ((e.key === 'Enter' && !(e.target instanceof HTMLButtonElement)) || e.key === 'ArrowRight') handleNext();
       if (e.key === 'ArrowLeft') handlePrevious();
     };
 
@@ -158,7 +138,7 @@ useEffect(() => {
                <input
                   type="text"
                   required
-                  value={profile.name}
+                  value={user?.firstName ?? ''}
                   readOnly
                   className="appearance-none block w-full px-4 py-3 border border-slate-200 bg-slate-50 text-slate-900 text-sm font-mono focus:outline-none focus:ring-1 focus:ring-tech-primary"
                   placeholder="Juan Dela Cruz"
@@ -172,8 +152,8 @@ useEffect(() => {
                 </label>
                 <select
                   required
-                  value={profile.yearLevel}
-                  onChange={e => setProfile({ ...profile, yearLevel: e.target.value })}
+                  value={yearLevel}
+                  onChange={e => setYearLevel(e.target.value)}
                   className="block w-full px-4 py-3 border border-slate-300 text-sm bg-slate-50 text-slate-900 font-mono focus:outline-none"
                 >
                   <option value="">Select your current status...</option>
@@ -184,6 +164,12 @@ useEffect(() => {
                   ))}
                 </select>
               </div>
+
+              <label className="flex items-start gap-3 text-sm text-slate-700">
+                <input type="checkbox" required checked={adultConfirmed}
+                  onChange={e => setAdultConfirmed(e.target.checked)} className="mt-1" />
+                <span>I am 18 or older and understand that my questionnaire selections are sent to Groq to generate my report.</span>
+              </label>
 
               <button type="submit" className="w-full btn-tech-primary py-4 text-xs">
                 Let's Go!
@@ -235,12 +221,15 @@ useEffect(() => {
               </div>
 
               <div className="space-y-3">
+                  {submitError && (
+                    <p role="alert" className="mb-4 text-sm text-red-700">{submitError}</p>
+                  )}
                 {currentQuestion?.options.map(option => {
-                  const isSelected = selectedOptionValue === option.value;
+                  const isSelected = selectedOptionId === option.id;
                   return (
                     <button
                       key={option.id}
-                      onClick={() => handleOptionSelect(option.text, option.value)}
+                      onClick={() => handleOptionSelect(option.id)}
                       className={`w-full text-left p-4 sm:p-5 border transition-all duration-200 group relative outline-none ${
                         isSelected
                           ? 'border-slate-900 bg-slate-900 text-white shadow-lg'
@@ -269,9 +258,9 @@ useEffect(() => {
                 </button>
                 <button
                   onClick={handleNext}
-                  disabled={!selectedOptionValue}
+                  disabled={!selectedOptionId}
                   className={`px-8 py-3 text-xs font-bold font-mono transition-all uppercase tracking-widest border ${
-                    selectedOptionValue
+                    selectedOptionId
                       ? 'bg-tech-accent text-white border-tech-accent'
                       : 'bg-slate-50 text-slate-300 border-slate-200 cursor-not-allowed'
                   }`}

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useMemo } from 'react';
 import { CAREERS } from '../data/careers';
 import { RESOURCES } from '../data/resources';
 import type { ResourceType } from '../types';
@@ -24,9 +24,15 @@ const Resources: React.FC = () => {
     []
   );
 
-  useEffect(() => {
+  function selectCareer(careerId: string) {
+    setSelectedCareerId(careerId);
     setCurrentPage(1);
-  }, [selectedCareerId, searchTerm]);
+  }
+
+  function search(term: string) {
+    setSearchTerm(term);
+    setCurrentPage(1);
+  }
 
   const filteredResources = useMemo(() => {
     const term = searchTerm.toLowerCase();
@@ -125,7 +131,7 @@ const Resources: React.FC = () => {
               className="block w-full pl-11 pr-4 py-4 border-0 bg-white text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-tech-accent text-sm font-mono transition-all rounded-lg"
               placeholder="Search topics (e.g. 'React', 'Security')..."
               value={searchTerm}
-              onChange={e => setSearchTerm(e.target.value)}
+              onChange={e => search(e.target.value)}
             />
           </div>
         </motion.div>
@@ -150,7 +156,7 @@ const Resources: React.FC = () => {
                 <select
                   className="w-full bg-white border border-slate-300 p-3 text-slate-900 font-mono text-xs uppercase focus:border-slate-900 outline-none rounded-md"
                   value={selectedCareerId}
-                  onChange={e => setSelectedCareerId(e.target.value)}
+                  onChange={e => selectCareer(e.target.value)}
                 >
                   {careerOptions.map(option => (
                     <option key={option.id} value={option.id}>
@@ -164,7 +170,7 @@ const Resources: React.FC = () => {
                 {careerOptions.map(option => (
                   <li key={option.id}>
                     <button
-                      onClick={() => setSelectedCareerId(option.id)}
+                      onClick={() => selectCareer(option.id)}
                       className={`w-full text-left px-4 py-3 text-xs font-mono uppercase tracking-wide transition-all duration-200 rounded-md mb-1 ${
                         selectedCareerId === option.id
                           ? 'bg-slate-900 text-white font-bold shadow-md'

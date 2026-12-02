@@ -34,14 +34,8 @@ const Login: React.FC = () => {
       
       // 3. Navigate to the core application route
       navigate('/assessment');
-    } catch (err: any) {
-      console.error('Login error:', err);
-      // Display specific error message from backend if available
-      if (err.response && err.response.data && err.response.data.message) {
-        setError(err.response.data.message);
-      } else {
-        setError('Invalid email or password');
-      }
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Invalid email or password.');
     } finally {
       setIsLoading(false);
     }

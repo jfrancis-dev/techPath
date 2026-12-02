@@ -73,7 +73,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
    */
   const logout = () => {
     setUser(null);
-    localStorage.clear();
+    for (const key of ['token', 'userId', 'userEmail', 'firstName']) localStorage.removeItem(key);
   };
 
   return (
@@ -86,6 +86,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 /**
  * Custom hook to easily access auth context throughout the application.
  */
+// eslint-disable-next-line react-refresh/only-export-components -- colocated context consumer
 export const useAuth = () => {
   const context = useContext(AuthContext);
   if (context === undefined) {

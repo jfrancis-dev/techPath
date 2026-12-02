@@ -38,22 +38,8 @@ const Register: React.FC = () => {
       // Save session data (token, user info) and redirect
       login(response);
       navigate('/assessment');
-    } catch (err: any) {
-      console.error('Registration error:', err);
-      
-      /**
-       * UPDATED ERROR HANDLING:
-       * Matches the GlobalExceptionHandler response structure: { "error": "message" }.
-       * We check if err.response.data.error exists.
-       */
-      if (err.response && err.response.data) {
-        // Your Spring Boot GlobalExceptionHandler returns a Map with key "error"
-        const errorMessage = err.response.data.error || err.response.data.message;
-        
-        setError(errorMessage || 'An error occurred during registration.');
-      } else {
-        setError('Connection error. Please check if the backend is running.');
-      }
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Could not register. Please try again.');
     } finally {
       setIsLoading(false);
     }

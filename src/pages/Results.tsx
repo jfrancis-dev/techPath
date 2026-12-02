@@ -55,7 +55,7 @@ const RecommendationCard: React.FC<{ rec: CareerRecommendation; isTop?: boolean;
     {/* Match & Path */}
     <div className="flex justify-between items-center mb-6">
       <span className="bg-green-100 text-green-800 px-3 py-1 rounded-full text-[10px] font-bold uppercase">
-        {rec.matchPercentage}% Compatibility
+        {rec.matchPercentage}% estimated fit
       </span>
       {!isTop && (
         <span className="text-[10px] font-semibold text-slate-700 uppercase tracking-wider">
@@ -136,7 +136,7 @@ useEffect(() => {
       const data = await api.getResults(id); // TS knows id is string
       setResult(data);
       setError(null);
-    } catch (err: any) {
+    } catch (err) {
       console.error(err);
       setError("Session not found or expired. Please restart the assessment.");
       setResult(null);

@@ -19,7 +19,7 @@ const FEATURES = [
     title: 'Market Trends',
     icon: 'fa-chart-line',
     description:
-      'Real-time salary data and difficulty ratings tailored for the Philippine tech industry.',
+      'Indicative salary ranges and difficulty ratings tailored for the Philippine tech industry.',
   },
   {
     id: '03',

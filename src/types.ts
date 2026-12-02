@@ -14,16 +14,8 @@ export interface Question {
 
 export type Answer = {
   questionId: number;
-  questionText: string;
-  selectedOptionText: string;
-  selectedOptionValue: string;
+  optionId: string;
 };
-
-export interface UserProfile {
-  userId: number;
-  name: string;
-  yearLevel: string;
-}
 
 export interface CareerRecommendation {
   title: string;
@@ -50,7 +42,8 @@ export interface AnalysisResult {
 }
 
 export interface AssessmentPayload {
-  profile: UserProfile;
+  yearLevel: string;
+  adultConfirmed: boolean;
   answers: Answer[];
 }
 

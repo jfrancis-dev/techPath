@@ -23,11 +23,11 @@ const MarketPulse: React.FC = () => {
   const paddingX = 60;
   const paddingY = 40;
 
-  const points = graphData
+  const trendPath = graphData
     .map((d, index) => {
       const x = paddingX + (index / (graphData.length - 1)) * (width - paddingX * 2);
       const y = height - paddingY - (d.count / maxCount) * (height - paddingY * 2);
-      return `${x},${y}`;
+      return `${index === 0 ? "M" : "L"} ${x},${y}`;
     })
     .join(' ');
 
@@ -180,7 +180,7 @@ const MarketPulse: React.FC = () => {
                       whileInView={{ pathLength: 1 }}
                       viewport={{ once: true }}
                       transition={{ duration: 1.5, ease: "easeInOut" }}
-                  d={points}
+                  d={trendPath}
                   fill="none"
                   stroke="#0f172a"
                   strokeWidth="3"
