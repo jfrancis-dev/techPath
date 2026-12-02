@@ -168,7 +168,7 @@ const Assessment: React.FC = () => {
               <label className="flex items-start gap-3 text-sm text-slate-700">
                 <input type="checkbox" required checked={adultConfirmed}
                   onChange={e => setAdultConfirmed(e.target.checked)} className="mt-1" />
-                <span>I am 18 or older and understand that my questionnaire selections are sent to Groq to generate my report.</span>
+                <span>I am 18 or older and understand that my questionnaire selections may be sent to Google Gemini or Groq to generate my report.</span>
               </label>
 
               <button type="submit" className="w-full btn-tech-primary py-4 text-xs">
